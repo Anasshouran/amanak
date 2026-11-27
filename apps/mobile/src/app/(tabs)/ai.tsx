@@ -49,7 +49,7 @@ export default function AIAssistant() {
           <Ionicons name="hardware-chip-outline" size={32} color="#FFFFFF" />
         </View>
         <Text style={styles.greeting}>
-          مرحباً، كيف يمكنني مساعدتك في الأمان السيبراني اليوم؟
+          Hello! How can I help you with cybersecurity today?
         </Text>
       </View>
 
@@ -121,8 +121,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: "#3B82F6",
   },
-  greeting: { flex: 1, color: "#E2E8F0", fontSize: 14, fontFamily: "Cairo_600SemiBold", lineHeight: 20 },
-  aiBubbleRow: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
+  greeting: { flex: 1, color: "#E2E8F0", fontSize: 14, fontFamily: "Cairo_600SemiBold", lineHeight: 20 },  aiBubbleRow: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
   aiAvatarSmall: {
     width: 24,
     height: 24,
