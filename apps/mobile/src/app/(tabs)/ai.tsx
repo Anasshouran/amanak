@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
-import { LinearGradient } from "expo-linear-gradient"
 import { api } from "../../lib/api"
 import type { AIResponse, AITopic } from "@amanak/shared-types"
 
@@ -44,9 +43,9 @@ export default function AIAssistant() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {/* Robot avatar + greeting */}
-      <View style={styles.avatarRow}>
+      <View style={styles.avatarSection}>
         <View style={styles.avatarCircle}>
-          <Ionicons name="hardware-chip-outline" size={32} color="#FFFFFF" />
+          <Ionicons name="hardware-chip-outline" size={40} color="#FFFFFF" />
         </View>
         <Text style={styles.greeting}>
           Hello! How can I help you with cybersecurity today?
@@ -54,6 +53,8 @@ export default function AIAssistant() {
       </View>
 
       <Text style={styles.heading}>Safety guidance</Text>
+
+      {/* Quick topic chips */}
       <View style={styles.topicRow}>
         {TOPICS.map((t) => (
           <Pressable
@@ -65,12 +66,46 @@ export default function AIAssistant() {
           </Pressable>
         ))}
       </View>
+
+      {/* User bubble */}
+      <View style={styles.userBubbleRow}>
+        <View style={styles.userBubble}>
+          <Text style={styles.userBubbleText}>Get safety guidance</Text>
+        </View>
+      </View>
+
       <Pressable
         style={[styles.button, busy && styles.buttonDisabled]}
         onPress={() => void run(() => api.aiGuidance(topic))}
       >
         <Text style={styles.buttonText}>{busy ? "Working…" : "Get guidance"}</Text>
       </Pressable>
+
+      {/* AI result bubble */}
+      {result && (
+        <View style={styles.aiBubbleRow}>
+          <View style={styles.aiAvatarSmall}>
+            <Ionicons name="hardware-chip-outline" size={16} color="#FFFFFF" />
+          </View>
+          <View style={styles.aiBubble}>
+            <Text style={styles.meta}>
+              {result.provider} · {result.model} · {result.tokens_used} tokens
+            </Text>
+            <Text style={styles.body}>{result.text}</Text>
+          </View>
+        </View>
+      )}
+
+      {error && (
+        <View style={styles.aiBubbleRow}>
+          <View style={styles.aiAvatarSmall}>
+            <Ionicons name="hardware-chip-outline" size={16} color="#FFFFFF" />
+          </View>
+          <View style={styles.aiBubble}>
+            <Text style={styles.error}>{error}</Text>
+          </View>
+        </View>
+      )}
 
       <Text style={styles.heading}>Explain a scan</Text>
       <TextInput
@@ -88,21 +123,17 @@ export default function AIAssistant() {
         <Text style={styles.buttonText}>Explain scan</Text>
       </Pressable>
 
-      {error && <Text style={styles.error}>{error}</Text>}
-
-      {result && (
-        <View style={styles.aiBubbleRow}>
-          <View style={styles.aiAvatarSmall}>
-            <Ionicons name="hardware-chip-outline" size={14} color="#FFFFFF" />
-          </View>
-          <View style={styles.aiBubble}>
-            <Text style={styles.meta}>
-              {result.provider} · {result.model} · {result.tokens_used} tokens
-            </Text>
-            <Text style={styles.body}>{result.text}</Text>
-          </View>
-        </View>
-      )}
+      {/* Input bar at bottom */}
+      <View style={styles.inputBar}>
+        <TextInput
+          style={styles.inputBarField}
+          placeholder="Type a message…"
+          placeholderTextColor="#64748b"
+        />
+        <Pressable style={styles.sendButton}>
+          <Ionicons name="send" size={18} color="#FFFFFF" />
+        </Pressable>
+      </View>
     </ScrollView>
   )
 }
@@ -110,33 +141,36 @@ export default function AIAssistant() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#0B1E3A" },
   content: { padding: 16, gap: 12 },
-  avatarRow: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 4 },
+  avatarSection: { alignItems: "center", gap: 12, marginBottom: 8 },
   avatarCircle: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#1D4ED8",
     borderWidth: 2,
     borderColor: "#3B82F6",
   },
-  greeting: { flex: 1, color: "#E2E8F0", fontSize: 14, fontFamily: "Cairo_600SemiBold", lineHeight: 20 },  aiBubbleRow: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
+  greeting: { color: "#E2E8F0", fontSize: 15, fontFamily: "Cairo_600SemiBold", lineHeight: 22, textAlign: "center" },
+  userBubbleRow: { flexDirection: "row", justifyContent: "flex-end" },
+  userBubble: { backgroundColor: "#1D4ED8", borderRadius: 16, padding: 12, maxWidth: "80%" },
+  userBubbleText: { color: "#FFFFFF", fontFamily: "Cairo_400Regular", fontSize: 14 },
+  aiBubbleRow: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
   aiAvatarSmall: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     backgroundColor: "#1D4ED8",
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
     borderColor: "#3B82F6",
   },
-  aiBubble: { flex: 1, backgroundColor: "rgba(255,255,255,0.06)", borderRadius: 12, padding: 12, gap: 8, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)" },
+  aiBubble: { flex: 1, backgroundColor: "rgba(255,255,255,0.06)", borderRadius: 16, padding: 12, gap: 8, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)" },
   heading: { color: "#E2E8F0", fontSize: 16, fontWeight: "700", fontFamily: "Cairo_700Bold" },
   topicRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, backgroundColor: "rgba(255,255,255,0.06)" },
-  chipActive: { backgroundColor: "#1D4ED8" },
+  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, backgroundColor: "rgba(255,255,255,0.06)", borderWidth: 1, borderColor: "rgba(255,255,255,0.2)" },
+  chipActive: { backgroundColor: "#1D4ED8", borderColor: "#3B82F6" },
   chipText: { color: "#94A3B8", fontWeight: "600", fontFamily: "Cairo_600SemiBold" },
   chipTextActive: { color: "#FFFFFF" },
   input: { backgroundColor: "rgba(255,255,255,0.06)", color: "#E2E8F0", borderRadius: 12, padding: 14, fontFamily: "Cairo_400Regular" },
@@ -144,7 +178,9 @@ const styles = StyleSheet.create({
   buttonDisabled: { opacity: 0.6 },
   buttonText: { color: "#FFFFFF", fontWeight: "700", fontFamily: "Cairo_700Bold" },
   error: { color: "#F87171", fontFamily: "Cairo_400Regular" },
-  result: { backgroundColor: "rgba(255,255,255,0.06)", borderRadius: 12, padding: 14, gap: 8 },
-  meta: { color: "#2ECC71", fontWeight: "600", fontFamily: "Cairo_600SemiBold" },
+  meta: { color: "#2ECC71", fontWeight: "600", fontFamily: "Cairo_600SemiBold", fontSize: 12 },
   body: { color: "#E2E8F0", lineHeight: 20, fontFamily: "Cairo_400Regular" },
+  inputBar: { flexDirection: "row", gap: 8, alignItems: "center", marginTop: 8 },
+  inputBarField: { flex: 1, backgroundColor: "rgba(255,255,255,0.06)", color: "#E2E8F0", borderRadius: 24, paddingHorizontal: 16, paddingVertical: 12, fontFamily: "Cairo_400Regular", borderWidth: 1, borderColor: "rgba(255,255,255,0.12)" },
+  sendButton: { width: 44, height: 44, borderRadius: 22, backgroundColor: "#1D4ED8", alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "#3B82F6" },
 })
