@@ -114,9 +114,10 @@ release_config = """
             keyPassword System.getenv("AMANAK_RELEASE_KEY_PASSWORD")
         }
 """
-if debug_config not in src:
-    sys.exit("unexpected signingConfigs block in android/app/build.gradle")
-src = src.replace(debug_config, debug_config + release_config, 1)
+if "AMANAK_RELEASE_STORE_FILE" not in src:
+    if debug_config not in src:
+        sys.exit("unexpected signingConfigs block in android/app/build.gradle")
+    src = src.replace(debug_config, debug_config + release_config, 1)
 
 old_release = """        release {
             // Caution! In production, you need to generate your own keystore file.
@@ -124,9 +125,10 @@ old_release = """        release {
             signingConfig signingConfigs.debug"""
 new_release = """        release {
             signingConfig signingConfigs.release"""
-if old_release not in src:
+if old_release in src:
+    src = src.replace(old_release, new_release, 1)
+elif new_release.strip() not in src:
     sys.exit("unexpected release buildType in android/app/build.gradle")
-src = src.replace(old_release, new_release, 1)
 gradle.write_text(src)
 print("build.gradle patched")
 PY

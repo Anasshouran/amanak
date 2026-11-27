@@ -1,5 +1,7 @@
 import { useState } from "react"
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native"
+import { Ionicons } from "@expo/vector-icons"
+import { LinearGradient } from "expo-linear-gradient"
 import { api } from "../../lib/api"
 import type { AIResponse, AITopic } from "@amanak/shared-types"
 
@@ -41,6 +43,16 @@ export default function AIAssistant() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      {/* Robot avatar + greeting */}
+      <View style={styles.avatarRow}>
+        <View style={styles.avatarCircle}>
+          <Ionicons name="hardware-chip-outline" size={32} color="#FFFFFF" />
+        </View>
+        <Text style={styles.greeting}>
+          مرحباً، كيف يمكنني مساعدتك في الأمان السيبراني اليوم؟
+        </Text>
+      </View>
+
       <Text style={styles.heading}>Safety guidance</Text>
       <View style={styles.topicRow}>
         {TOPICS.map((t) => (
@@ -79,11 +91,16 @@ export default function AIAssistant() {
       {error && <Text style={styles.error}>{error}</Text>}
 
       {result && (
-        <View style={styles.result}>
-          <Text style={styles.meta}>
-            {result.provider} · {result.model} · {result.tokens_used} tokens
-          </Text>
-          <Text style={styles.body}>{result.text}</Text>
+        <View style={styles.aiBubbleRow}>
+          <View style={styles.aiAvatarSmall}>
+            <Ionicons name="hardware-chip-outline" size={14} color="#FFFFFF" />
+          </View>
+          <View style={styles.aiBubble}>
+            <Text style={styles.meta}>
+              {result.provider} · {result.model} · {result.tokens_used} tokens
+            </Text>
+            <Text style={styles.body}>{result.text}</Text>
+          </View>
         </View>
       )}
     </ScrollView>
@@ -93,6 +110,30 @@ export default function AIAssistant() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#0B1E3A" },
   content: { padding: 16, gap: 12 },
+  avatarRow: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 4 },
+  avatarCircle: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#1D4ED8",
+    borderWidth: 2,
+    borderColor: "#3B82F6",
+  },
+  greeting: { flex: 1, color: "#E2E8F0", fontSize: 14, fontFamily: "Cairo_600SemiBold", lineHeight: 20 },
+  aiBubbleRow: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
+  aiAvatarSmall: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: "#1D4ED8",
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "#3B82F6",
+  },
+  aiBubble: { flex: 1, backgroundColor: "rgba(255,255,255,0.06)", borderRadius: 12, padding: 12, gap: 8, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)" },
   heading: { color: "#E2E8F0", fontSize: 16, fontWeight: "700", fontFamily: "Cairo_700Bold" },
   topicRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, backgroundColor: "rgba(255,255,255,0.06)" },

@@ -35,6 +35,7 @@
       "expo-notifications",
       "./plugins/withMinimalPermissions",
       "./plugins/withSplashTheme",
+      "./plugins/withCleartextTraffic",
       [
         "expo-camera",
         {
