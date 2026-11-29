@@ -64,10 +64,26 @@ export function OrgDashboardScreen() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: tokens.c.bg }}
+      style={{ flex: 1, backgroundColor: "#0B1E3A" }}
       contentContainerStyle={{ padding: tokens.space[4], gap: tokens.space[4] }}
     >
-      <View>
+      <View style={{ alignItems: "center", gap: tokens.space[3] }}>
+        <View
+          style={{
+            width: 80,
+            height: 80,
+            borderRadius: 40,
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: "rgba(29,78,216,0.2)",
+            borderWidth: 2,
+            borderColor: "#1D4ED8",
+          }}
+        >
+          <Text style={{ fontSize: tokens.size["2xl"], fontWeight: "700", color: "#2ECC71", fontFamily: "Cairo_700Bold" }}>
+            {overview?.security_score ?? 0}
+          </Text>
+        </View>
         <Text
           accessibilityRole="header"
           style={{
@@ -75,11 +91,12 @@ export function OrgDashboardScreen() {
             fontWeight: "700",
             color: tokens.c.textStrong,
             textAlign: align,
+            fontFamily: "Cairo_700Bold",
           }}
         >
           {orgName}
         </Text>
-        <Text style={{ fontSize: tokens.size.sm, color: tokens.c.muted, textAlign: align }}>
+        <Text style={{ fontSize: tokens.size.sm, color: tokens.c.muted, textAlign: align, fontFamily: "Cairo_400Regular" }}>
           {overview?.member_count ?? 0} {t("org.dashboard.members_count")} ·{" "}
           {overview?.device_count ?? 0} {t("org.dashboard.devices_count")} ·{" "}
           {overview?.open_incident_count ?? 0} {t("org.dashboard.incidents_count")}
@@ -175,10 +192,10 @@ function Kpi({ label, value }: { label: string; value: number }) {
         padding: tokens.space[4],
       }}
     >
-      <Text style={{ fontSize: tokens.size["2xl"], fontWeight: "700", color: tokens.c.textStrong }}>
+      <Text style={{ fontSize: tokens.size["2xl"], fontWeight: "700", color: tokens.c.textStrong, fontFamily: "Cairo_700Bold" }}>
         {value}
       </Text>
-      <Text style={{ fontSize: tokens.size.xs, color: tokens.c.muted }}>{label}</Text>
+      <Text style={{ fontSize: tokens.size.xs, color: tokens.c.muted, fontFamily: "Cairo_400Regular" }}>{label}</Text>
     </View>
   )
 }
@@ -203,6 +220,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
           fontWeight: "700",
           color: tokens.c.textStrong,
           textAlign: isRTL ? "right" : "left",
+          fontFamily: "Cairo_700Bold",
         }}
       >
         {title}
@@ -233,9 +251,9 @@ function Row({
       }}
     >
       <View style={{ flexShrink: 1 }}>
-        <Text style={{ color: tokens.c.text, textAlign: isRTL ? "right" : "left" }}>{title}</Text>
+        <Text style={{ color: tokens.c.text, textAlign: isRTL ? "right" : "left", fontFamily: "Cairo_400Regular" }}>{title}</Text>
         {!!meta && (
-          <Text style={{ color: tokens.c.muted, fontSize: tokens.size.xs }}>{meta}</Text>
+          <Text style={{ color: tokens.c.muted, fontSize: tokens.size.xs, fontFamily: "Cairo_400Regular" }}>{meta}</Text>
         )}
       </View>
       <Text style={{ color: tokens.c.muted, fontSize: tokens.size.xs }}>
