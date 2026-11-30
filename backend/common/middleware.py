@@ -58,7 +58,13 @@ class ContextMiddleware:
     - Missing header → ``request.context = Context("personal", None)``
     - Valid org header (live membership) → organization context
     - Invalid UUID / not a member → ``PermissionDenied`` → 403
+
+    Auth endpoints are exempt: they run before any tenant is selected, so a
+    stale ``X-Context-Id`` persisted by a client must not turn a valid login
+    into a 403 (which the UI reports as "invalid credentials").
     """
+
+    CONTEXT_FREE_PREFIX = "/api/v1/auth/"
 
     def __init__(self, get_response):
         self.get_response = get_response
@@ -66,10 +72,15 @@ class ContextMiddleware:
     def __call__(self, request):
         from django.core.exceptions import PermissionDenied
 
-        from common.context import resolve_context
+        from common.context import Context, resolve_context
 
         # Make the real user available before resolving the context.
         _resolve_authenticated_user(request)
+
+        if request.path.startswith(self.CONTEXT_FREE_PREFIX):
+            request.context = Context(type="personal", id=None)
+            return self.get_response(request)
+
         try:
             request.context = resolve_context(request)
         except PermissionDenied:

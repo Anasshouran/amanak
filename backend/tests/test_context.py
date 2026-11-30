@@ -63,6 +63,18 @@ def test_context_rejects_inactive_org(client_a, organization_a, membership_a_in_
     assert response.status_code == 403
 
 
+def test_login_ignores_stale_org_context(client, user_a):
+    # A client that kept an old org context in localStorage sends the header
+    # on every request, including login. Auth happens before a tenant is
+    # selected, so the stale header must not turn a valid login into a 403.
+    response = client.post(
+        "/api/v1/auth/login/",
+        {"email": "a@example.com", "password": "passA12345!"},
+        HTTP_X_CONTEXT_ID="00000000-0000-0000-0000-000000000000",
+    )
+    assert response.status_code == 200
+
+
 def test_resolve_context_personal_default(user_a):
     from django.test import RequestFactory
 
