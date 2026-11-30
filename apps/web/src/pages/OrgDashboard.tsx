@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 import { useState } from "react"
 import type {
   OrganizationOverview,
@@ -11,6 +11,7 @@ import { api } from "../lib/api"
 import { KpiCard } from "../design/components/KpiCard"
 import { Skeleton } from "../design/components/Skeleton"
 import { ErrorState } from "../design/components/ErrorState"
+import { EmptyState } from "../design/components/EmptyState"
 import { useContext_ } from "../state/ContextProvider"
 import { OrgDevicesTable } from "../components/org/OrgDevicesTable"
 import { OrgIncidentsTable } from "../components/org/OrgIncidentsTable"
@@ -22,8 +23,8 @@ import { PendingInvitations } from "../components/org/PendingInvitations"
 /**
  * Organization dashboard v2 (P18.2) — aggregates + data tables.
  *
- * Redirects to the personal dashboard unless an organization context is
- * active. The layout is role-gated:
+ * Shows a dark empty state linking to the Organizations directory unless an
+ * organization context is active. The layout is role-gated:
  *
  * - ``owner`` / ``admin`` / ``auditor``: KPIs + devices + incidents +
  *   members + activity.
@@ -50,7 +51,21 @@ export function OrgDashboard() {
   )
 
   if (!contextId) {
-    return <Navigate to="/dashboard" replace />
+    return (
+      <div className="amk-page">
+        <div className="amk-card amk-card--padded">
+          <EmptyState
+            title={t("org.list.empty")}
+            description={t("org.list.empty_hint")}
+            action={
+              <Link className="amk-btn amk-btn--primary amk-btn--md" to="/organizations">
+                {t("org.list.title")}
+              </Link>
+            }
+          />
+        </div>
+      </div>
+    )
   }
 
   const data = overview.data

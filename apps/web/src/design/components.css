@@ -3188,3 +3188,74 @@ white-space: nowrap;
   border: 1px solid rgba(255, 255, 255, 0.07);
   background: rgba(255, 255, 255, 0.035);
 }
+
+/* Organizations directory — glass list with role + active badge */
+.org-list-card {
+  padding: 0;
+}
+
+.org-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.org-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.org-list__item:last-child {
+  border-bottom: 0;
+}
+
+.org-list__info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.org-list__name {
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--c-text-strong);
+}
+
+.org-list__meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--c-muted);
+}
+
+.org-list__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+:root:not([data-theme="light"]) .org-list__item,
+[data-theme="dark"] .org-list__item {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: linear-gradient(100deg, rgba(29, 78, 216, 0.08), rgba(11, 30, 58, 0.28));
+  transition: background var(--motion-fast);
+}
+
+:root:not([data-theme="light"]) .org-list__item:hover,
+[data-theme="dark"] .org-list__item:hover {
+  background: linear-gradient(100deg, rgba(29, 78, 216, 0.16), rgba(11, 30, 58, 0.42));
+}
+
+:root:not([data-theme="light"]) .org-list__name,
+[data-theme="dark"] .org-list__name {
+  color: #ffffff;
+}

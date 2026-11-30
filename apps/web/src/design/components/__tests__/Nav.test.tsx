@@ -167,7 +167,7 @@ describe("Nav — sidebar (P17.1)", () => {
 
     const sidebar = container.querySelector<HTMLElement>(".amk-sidebar")
     expect(sidebar).toBeTruthy()
-    expect(sidebar?.style.background).toContain("--c-sidebar-bg")
+    expect(sidebar?.style.backgroundColor).toContain("--c-sidebar-bg")
   })
 
   it("renders the personal group with billing and notifications", () => {

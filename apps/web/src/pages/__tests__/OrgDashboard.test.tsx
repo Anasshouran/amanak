@@ -9,7 +9,9 @@ const state = vi.hoisted(() => ({
 }))
 
 vi.mock("react-router-dom", () => ({
-  Navigate: ({ to }: { to: string }) => <div data-testid="navigate">{to}</div>,
+  Link: ({ to, children }: { to: string; children?: ReactNode }) => (
+    <a href={to}>{children}</a>
+  ),
 }))
 
 vi.mock("../../lib/api", () => ({
@@ -48,9 +50,13 @@ describe("OrgDashboard", () => {
     state.contextId = null
   })
 
-  it("redirects to /dashboard in personal context", () => {
+  it("shows an empty state linking to the organizations directory in personal context", () => {
     render(<OrgDashboard />)
-    expect(screen.getByTestId("navigate")).toHaveTextContent("/dashboard")
+    expect(screen.getByText("org.list.empty")).toBeTruthy()
+    expect(screen.getByRole("link", { name: "org.list.title" })).toHaveAttribute(
+      "href",
+      "/organizations",
+    )
   })
 
   it("renders aggregates when an org context is active", async () => {

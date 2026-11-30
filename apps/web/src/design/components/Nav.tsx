@@ -37,6 +37,7 @@ type NavEntry = {
 /** Group 1 — Personal (P17.1 reference order). */
 const PERSONAL_LINKS: NavEntry[] = [
   { to: "/dashboard", key: "nav.dashboard", icon: IconDashboard, end: true },
+  { to: "/organizations", key: "org.list.title", icon: IconUsers },
   { to: "/scanner", key: "nav.scanner", icon: IconScanner },
   { to: "/breach", key: "nav.breach", icon: IconShield },
   { to: "/devices", key: "nav.devices", icon: IconDevices },
@@ -305,7 +306,7 @@ export function Nav({
     <aside
       className="amk-sidebar"
       aria-label={t("common.menu")}
-      style={{ background: "var(--c-sidebar-bg)" }}
+      style={{ backgroundColor: "var(--c-sidebar-bg)" }}
     >
       <div className="amk-sidebar__brand">
         <span className="amk-sidebar__logo" aria-hidden="true">
