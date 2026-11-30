@@ -94,6 +94,21 @@ EXPO_PUBLIC_API_URL=https://your-api.example ./scripts/build-apk.sh
 # -> dist/amanak-<version>-<versionCode>.apk
 ```
 
+### Building the Play Store bundle (AAB)
+
+`scripts/build-aab.sh` is the production sibling: same prebuild and local
+keystore, but `bundleRelease` produces the uploadable bundle:
+
+```bash
+EXPO_PUBLIC_API_URL=https://api.example.com ./scripts/build-aab.sh
+# -> dist/amanak-<version>-<versionCode>.aab
+```
+
+It refuses quick-tunnel/localhost URLs and `ALLOW_API_OVERRIDE=1`, then verifies
+the JAR signature and checks the baked bundle for the API host — and against
+tunnel hosts and the Server-override UI. AAB upload is deferred until a stable
+production API URL exists.
+
 It needs JDK 17 and an Android SDK (`ANDROID_HOME`, default `/opt/android-sdk`)
 with `platforms;android-35` and `build-tools;35.0.0`; the first run also
 downloads Gradle and the Maven dependencies. The script regenerates `android/`

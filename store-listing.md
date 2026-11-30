@@ -37,8 +37,11 @@ Your personal cybersecurity shield — protect accounts and data
 📱 **إدارة الأجهزة (Devices)**
 سجّل أجهزتك الموثوقة وراقبها.
 
-👨‍👩‍👧 **ال family sharing**
+👨‍👩‍👧 **المشاركة العائلية**
 شارك حالة الأمان مع عائلتك.
+
+🏢 **مساحات المؤسسات**
+أنشئ مؤسستك أو انضم إليها، وتابع درجة الأمان والأعضاء والأجهزة والحوادث من لوحة واحدة، مع دعوات حسب الدور وسجل تدقيق.
 
 **الخصوصية أولاً:**
 - كلمات مرور الخزنة تُشفر محلياً (SecureStore/Keychain).
@@ -76,6 +79,9 @@ Register and monitor your trusted devices.
 👨‍👩‍👧 **Family Sharing**
 Share security status with your family.
 
+🏢 **Organization Workspaces**
+Create or join an organization and track its security score, members, devices and incidents from one dashboard, with role-based invitations and an audit log.
+
 **Privacy First:**
 - Vault passwords are encrypted locally (SecureStore/Keychain).
 - We don't share your data with third parties without consent.
@@ -94,6 +100,30 @@ Everyone (no violence, no adult content)
 - Internet (server communication)
 - Notifications (security alerts, with consent)
 
+## Screenshots (4–8 required, phone 1080×1920)
+Capture from the release build once a device/emulator is available:
+
+1. Sign-in screen (dark navy + Cairo)
+2. Personal dashboard — security score and KPI tiles
+3. Organization dashboard — score, members, devices, incidents
+4. Scanner result
+5. Password vault / 2FA
+6. Breach monitor or family protection
+
+## Content Rating Questionnaire (prepared answers)
+- **Violence / graphic content:** No
+- **Sexual content / nudity:** No
+- **Profanity:** No
+- **Alcohol, tobacco, or drugs:** No
+- **Gambling:** No
+- **Online interaction:** Yes — users can join organizations and share security status
+- **Personal information:** Yes — email, device and security-scoring data, collected with consent
+- **Data encryption in transit:** Yes (HTTPS)
+- **Target audience:** Everyone
+
+## Release notes — v1.0.0 (versionCode 1)
+Initial public release: personal security dashboard, scanner, breach monitor, 2FA, password vault, family protection, and organization workspaces. Arabic and English with full RTL support.
+
 ## Contact
 - Email: privacy@amanak.app
-- Website: https://amanak.app (placeholder)
+- Website / privacy policy: https://anasshouran.github.io/amanak/privacy-policy.html
