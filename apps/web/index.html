@@ -6,10 +6,10 @@
     <title>AMANAK أمانك</title>
     <style>
       html {
-        background: #f5f7fb;
+        background: #0b1e3a;
       }
-      html[data-theme="dark"] {
-        background: #0b1220;
+      html[data-theme="light"] {
+        background: #f5f7fb;
       }
     </style>
     <script>
@@ -18,7 +18,7 @@
         try {
           var theme = localStorage.getItem("amanak.theme");
           var locale = localStorage.getItem("amanak.locale");
-          theme = theme === "light" || theme === "dark" ? theme : "light";
+          theme = theme === "light" || theme === "dark" ? theme : "dark";
           locale = locale === "ar" || locale === "en" ? locale : "ar";
           var el = document.documentElement;
           el.setAttribute("data-theme", theme);

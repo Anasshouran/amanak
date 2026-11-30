@@ -24,9 +24,9 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
 
 function readTheme(): Theme {
-  if (typeof localStorage === "undefined") return "light"
+  if (typeof localStorage === "undefined") return "dark"
   const v = localStorage.getItem(THEME_KEY)
-  return v === "light" || v === "dark" ? v : "light"
+  return v === "light" || v === "dark" ? v : "dark"
 }
 
 function readLocale(): Locale {

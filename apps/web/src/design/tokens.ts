@@ -1,25 +1,25 @@
 export const tokens = {
   color: {
-    // Primary blue (replaces burnt orange)
+    // Primary blue — shared with the mobile app's identity.
     brand: {
-      50: "#eff6ff",
-      100: "#dbeafe",
-      200: "#bfdbfe",
-      300: "#93c5fd",
-      400: "#60a5fa",
-      500: "#3b82f6",
-      600: "#2563eb", // primary
-      700: "#1d4ed8", // hover
-      800: "#1e40af",
-      900: "#1e3a8a",
-      gradient: "linear-gradient(135deg, #2563eb, #3b82f6)",
+      50: "#eaf1ff",
+      100: "#d6e4ff",
+      200: "#aec8ff",
+      300: "#7ea6ff",
+      400: "#4f80f2",
+      500: "#2f66e8",
+      600: "#1d4ed8", // primary
+      700: "#1e40af", // hover
+      800: "#1e3a8a",
+      900: "#172b57",
+      gradient: "linear-gradient(135deg, #1d4ed8, #2f66e8)",
     },
     // Navy (sidebar + dark surfaces)
     navy: {
-      700: "#1e293b",
-      800: "#0f1b2d", // sidebar background
-      900: "#0b1220", // sidebar darker / overlays
-      950: "#050a15",
+      700: "#1b3765",
+      800: "#102a51", // raised navy surface
+      900: "#0b1e3a", // app background / sidebar
+      950: "#06132a", // deepest overlay
     },
     // Slate neutrals
     neutral: {
@@ -36,32 +36,32 @@ export const tokens = {
       900: "#172033", // primary text
       950: "#0f172a",
     },
-    // Semantic (unchanged names, refined values)
-    success: { light: "#059669", dark: "#34d399" },
-    warning: { light: "#d97706", dark: "#fbbf24" },
-    danger: { light: "#dc2626", dark: "#f87171" },
-    info: { light: "#2563eb", dark: "#60a5fa" },
+    // Semantic colours — success matches the mobile app's green.
+    success: { light: "#2ecc71", dark: "#2ecc71" },
+    warning: { light: "#f5b642", dark: "#fbbf24" },
+    danger: { light: "#dc2626", dark: "#ff6b6b" },
+    info: { light: "#1d4ed8", dark: "#6ea8ff" },
     purple: { light: "#7c3aed", dark: "#a78bfa" },
     // Severity (used by scanner/breach UIs)
     severity: {
-      low: { light: "#2563eb", dark: "#60a5fa" },
-      medium: { light: "#d97706", dark: "#fbbf24" },
+      low: { light: "#1d4ed8", dark: "#6ea8ff" },
+      medium: { light: "#f5b642", dark: "#fbbf24" },
       high: { light: "#ea580c", dark: "#fb923c" },
-      critical: { light: "#dc2626", dark: "#f87171" },
+      critical: { light: "#dc2626", dark: "#ff6b6b" },
     },
     // Overlay backdrops
     overlay: {
       dark: "rgba(15, 27, 45, 0.5)",
       light: "rgba(255, 255, 255, 0.8)",
     },
-    // Focus ring colour (brand-600 in light, brand-500 in dark)
-    focus: { light: "#2563eb", dark: "#3b82f6" },
+    // Focus ring colour follows the primary blue in both themes.
+    focus: { light: "#1d4ed8", dark: "#6ea8ff" },
   },
   space: { 0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 10: 40, 12: 48, 16: 64 },
   radius: { sm: 6, md: 10, lg: 14, xl: 20, full: 9999 },
   font: {
-    ar: '"IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif',
-    en: '"Inter", "Segoe UI", system-ui, sans-serif',
+    ar: '"Cairo", "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif',
+    en: '"Cairo", "Inter", "Segoe UI", system-ui, sans-serif',
     mono: '"JetBrains Mono", ui-monospace, monospace',
   },
   fontFeature: '"ss01", "cv01"',
@@ -107,7 +107,7 @@ export const tokens = {
     md: "0 4px 12px rgba(0,0,0,0.08)",
     lg: "0 12px 32px rgba(0,0,0,0.12)",
   },
-  ring: "0 0 0 3px rgba(37,99,235,0.15)",
+  ring: "0 0 0 3px rgba(29,78,216,0.25)",
   motion: {
     fast: "120ms cubic-bezier(0.2, 0, 0, 1)",
     base: "200ms cubic-bezier(0.2, 0, 0, 1)",

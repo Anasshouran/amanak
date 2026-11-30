@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");
@@ -5,8 +6,8 @@
 /* ------------------------------------------------------------------ tokens */
 
 :root {
-  --font-ar: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
-  --font-en: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-ar: "Cairo", "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-en: "Cairo", "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --space-0: 0;
@@ -31,7 +32,10 @@
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
   --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
-  --ring: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  --ring: 0 0 0 3px rgba(29, 78, 216, 0.25);
+  --c-glass: rgba(16, 42, 81, 0.58);
+  --c-glass-strong: rgba(11, 30, 58, 0.78);
+  --c-glass-border: rgba(255, 255, 255, 0.1);
 
   --motion-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
   --motion-base: 200ms cubic-bezier(0.2, 0, 0, 1);
@@ -64,15 +68,48 @@
 
 /* Dark-theme shadows use black at reduced opacity; light-theme keeps the
    existing soft scale. One shadow level per surface — never stacked. */
+:root,
 [data-theme="dark"] {
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.36);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.48);
-  --ring: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  --shadow-md: 0 6px 18px rgba(3, 12, 28, 0.42);
+  --shadow-lg: 0 18px 44px rgba(3, 12, 28, 0.55);
+  --ring: 0 0 0 3px rgba(110, 168, 255, 0.3);
 }
 
-/* Light is the default theme; dark overrides below. */
+/* Dark is the default identity, matching the mobile app. Light remains
+   available through the theme toggle for users who explicitly prefer it. */
 :root,
+[data-theme="dark"] {
+  --c-bg: #0b1e3a;
+  --c-surface: #102a51;
+  --c-surface-2: #0e2446;
+  --c-elevated: #153261;
+  --c-text: #e6eefc;
+  --c-text-strong: #ffffff;
+  --c-muted: #a9bdd8;
+  --c-border: rgba(255, 255, 255, 0.1);
+  --c-border-strong: rgba(255, 255, 255, 0.2);
+  --c-brand: #1d4ed8;
+  --c-brand-strong: #1e40af;
+  --c-brand-gradient: linear-gradient(135deg, #1d4ed8, #2f66e8);
+  --c-brand-contrast: #ffffff;
+  --c-danger: #ff6b6b;
+  --c-success: #2ecc71;
+  --c-warning: #fbbf24;
+  --c-info: #6ea8ff;
+  --c-sev-low: #6ea8ff;
+  --c-sev-medium: #fbbf24;
+  --c-sev-high: #fb923c;
+  --c-sev-critical: #ff6b6b;
+  --c-focus: #6ea8ff;
+  --c-overlay: rgba(3, 12, 28, 0.66);
+  --c-hover: rgba(255, 255, 255, 0.07);
+  --c-sidebar-bg: #0b1e3a;
+  --c-sidebar-text: #bcd0ea;
+  --c-sidebar-active-bg: #1d4ed8;
+  --c-sidebar-active-text: #ffffff;
+}
+
 [data-theme="light"] {
   --c-bg: #f5f7fb;
   --c-surface: #ffffff;
@@ -83,57 +120,24 @@
   --c-muted: #64748b;
   --c-border: #e5eaf2;
   --c-border-strong: #cbd5e1;
-  --c-brand: #2563eb;
-  --c-brand-strong: #1d4ed8;
-  --c-brand-gradient: linear-gradient(135deg, #2563eb, #3b82f6);
+  --c-brand: #1d4ed8;
+  --c-brand-strong: #1e40af;
+  --c-brand-gradient: linear-gradient(135deg, #1d4ed8, #2f66e8);
   --c-brand-contrast: #ffffff;
   --c-danger: #dc2626;
-  --c-success: #047857;
-  --c-warning: #b45309;
-  --c-info: #2563eb;
-  --c-sev-low: #2563eb;
-  --c-sev-medium: #d97706;
+  --c-success: #2ecc71;
+  --c-warning: #f5b642;
+  --c-info: #1d4ed8;
+  --c-sev-low: #1d4ed8;
+  --c-sev-medium: #f5b642;
   --c-sev-high: #ea580c;
   --c-sev-critical: #dc2626;
-  --c-focus: #2563eb;
+  --c-focus: #1d4ed8;
   --c-overlay: rgba(15, 27, 45, 0.5);
   --c-hover: rgba(15, 23, 42, 0.04);
-  /* Navy sidebar in light mode too (reference design) */
-  --c-sidebar-bg: #0f1b2d;
-  --c-sidebar-text: #cbd5e1;
-  --c-sidebar-active-bg: #2563eb;
-  --c-sidebar-active-text: #ffffff;
-}
-
-[data-theme="dark"] {
-  --c-bg: #0b1220;
-  --c-surface: #0f1b2d;
-  --c-surface-2: #131c2e;
-  --c-elevated: #16223a;
-  --c-text: #e2e8f0;
-  --c-text-strong: #f8fafc;
-  --c-muted: #94a3b8;
-  --c-border: #1e293b;
-  --c-border-strong: #334155;
-  --c-brand: #3b82f6;
-  --c-brand-strong: #2563eb;
-  --c-brand-gradient: linear-gradient(135deg, #2563eb, #3b82f6);
-  --c-brand-contrast: #ffffff;
-  --c-danger: #f87171;
-  --c-success: #34d399;
-  --c-warning: #fbbf24;
-  --c-info: #60a5fa;
-  --c-sev-low: #60a5fa;
-  --c-sev-medium: #fbbf24;
-  --c-sev-high: #fb923c;
-  --c-sev-critical: #f87171;
-  --c-focus: #3b82f6;
-  --c-overlay: rgba(15, 27, 45, 0.5);
-  --c-hover: rgba(148, 163, 184, 0.08);
-  /* Navy sidebar (always dark, deepens in dark mode) */
-  --c-sidebar-bg: #050a15;
-  --c-sidebar-text: #cbd5e1;
-  --c-sidebar-active-bg: #2563eb;
+  --c-sidebar-bg: #0b1e3a;
+  --c-sidebar-text: #bcd0ea;
+  --c-sidebar-active-bg: #1d4ed8;
   --c-sidebar-active-text: #ffffff;
 }
 
@@ -220,6 +224,7 @@ select {
 
 /* --------------------------------------------------------------- scrollbars */
 
+:root,
 [data-theme="dark"] {
   color-scheme: dark;
 }
@@ -228,23 +233,27 @@ select {
   color-scheme: light;
 }
 
+:root::-webkit-scrollbar,
 [data-theme="dark"] ::-webkit-scrollbar {
   width: 12px;
   height: 12px;
 }
 
+:root::-webkit-scrollbar-track,
 [data-theme="dark"] ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #0b1e3a;
 }
 
+:root::-webkit-scrollbar-thumb,
 [data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border: 3px solid #0f172a;
+  background: #214a86;
+  border: 3px solid #0b1e3a;
   border-radius: 9999px;
 }
 
+:root::-webkit-scrollbar-thumb:hover,
 [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #2f66e8;
 }
 
 /* ------------------------------------------------------------------- layout */
@@ -338,7 +347,8 @@ select {
   justify-content: center;
   padding: var(--space-6);
   background:
-    radial-gradient(1200px 600px at 100% -10%, color-mix(in srgb, var(--c-brand) 12%, transparent), transparent),
+    radial-gradient(900px 520px at 12% 10%, rgba(29, 78, 216, 0.28), transparent 65%),
+    radial-gradient(760px 480px at 92% 88%, rgba(46, 204, 113, 0.12), transparent 62%),
     var(--c-bg);
   position: relative;
 }
