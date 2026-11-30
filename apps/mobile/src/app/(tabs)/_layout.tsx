@@ -147,7 +147,13 @@ function TabsNavigator() {
           headerTintColor: tokens.c.text,
           headerTitleStyle: { color: tokens.c.textStrong, fontWeight: "700" },
         }}
-        tabBar={(props) => <CustomTabBar {...(props as any)} onMorePress={() => setMoreOpen(true)} />}
+        tabBar={(props) => (
+          <CustomTabBar
+            {...(props as any)}
+            inOrgContext={inOrgContext}
+            onMorePress={() => setMoreOpen(true)}
+          />
+        )}
       >
         <Tabs.Screen
           name="dashboard"

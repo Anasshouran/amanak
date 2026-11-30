@@ -2,6 +2,7 @@ import { Pressable, Text, View } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { useRouter } from "expo-router"
 import { useLocale, useT } from "../design/LocaleProvider"
+import { useContext_ } from "../design/ContextProvider"
 import { useTokens } from "../design/tokens"
 
 export type MoreDestination = {
@@ -39,10 +40,17 @@ export function MoreList({ onNavigate }: MoreListProps) {
   const tokens = useTokens()
   const { isRTL } = useLocale()
   const router = useRouter()
+  const { organizations } = useContext_()
+  const destinations: MoreDestination[] = organizations.length
+    ? [
+        { href: "/org", labelKey: "org.dashboard.title", icon: "business-outline" },
+        ...MORE_DESTINATIONS,
+      ]
+    : MORE_DESTINATIONS
 
   return (
     <View accessibilityRole="menu" style={{ gap: 2 }}>
-      {MORE_DESTINATIONS.map((destination) => {
+      {destinations.map((destination) => {
         const disabled = destination.disabled === true
         return (
           <Pressable

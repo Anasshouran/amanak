@@ -13,25 +13,42 @@ type TabItem = {
   iconActive: keyof typeof Ionicons.glyphMap
 }
 
-const TABS: TabItem[] = [
+const BASE_TABS: TabItem[] = [
   { name: "dashboard", label: "Home", icon: "home-outline", iconActive: "home" },
   { name: "scanner", label: "Scan", icon: "search-outline", iconActive: "search" },
   { name: "2fa", label: "Vault", icon: "shield-outline", iconActive: "shield" },
   { name: "passwords", label: "Keys", icon: "key-outline", iconActive: "key" },
   { name: "settings", label: "Settings", icon: "settings-outline", iconActive: "settings" },
-  { name: "more", label: "More", icon: "ellipsis-horizontal-outline", iconActive: "ellipsis-horizontal" },
 ]
+
+const ORG_TAB: TabItem = {
+  name: "org",
+  label: "Org",
+  icon: "business-outline",
+  iconActive: "business",
+}
+
+const MORE_TAB: TabItem = {
+  name: "more",
+  label: "More",
+  icon: "ellipsis-horizontal-outline",
+  iconActive: "ellipsis-horizontal",
+}
 
 export type CustomTabBarProps = {
   state: { index: number; routes: { name: string; key: string }[] }
   navigation: { navigate: (name: string) => void }
   onMorePress?: () => void
+  /** The org tab only exists while an organization context is active. */
+  inOrgContext?: boolean
 }
 
-export function CustomTabBar({ state, navigation, onMorePress }: CustomTabBarProps) {
+export function CustomTabBar({ state, navigation, onMorePress, inOrgContext }: CustomTabBarProps) {
   const insets = useSafeAreaInsets()
   const { isRTL } = useLocale()
   const t = useT()
+  const tabs = inOrgContext ? [...BASE_TABS, ORG_TAB, MORE_TAB] : [...BASE_TABS, MORE_TAB]
+  const activeRoute = state.routes[state.index]?.name
 
   return (
     <View
@@ -56,8 +73,8 @@ export function CustomTabBar({ state, navigation, onMorePress }: CustomTabBarPro
           paddingHorizontal: 4,
         }}
       >
-        {TABS.map((tab, idx) => {
-          const active = state.index === idx
+        {tabs.map((tab) => {
+          const active = activeRoute === tab.name
           return (
             <Pressable
               key={tab.name}
