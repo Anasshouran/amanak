@@ -1,5 +1,7 @@
 import { createContext, useContext, useCallback, useEffect, useState, type ReactNode } from "react"
 import { api, tokens } from "../lib/api"
+import { forgetVaultKey } from "../lib/biometrics"
+import { clearCachedUser } from "../lib/offlineCache"
 import type { User } from "@amanak/shared-types"
 
 type AuthState = {
@@ -46,9 +48,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const logout = useCallback(async () => {
+    const userId = user?.id
     await api.logout()
+    // Offline caches and the keystore-backed vault key are per user: leaving
+    // one account signed out must never expose its secrets to the next one.
+    if (userId) {
+      await Promise.all([clearCachedUser(userId), forgetVaultKey(userId)])
+    }
     setUser(null)
-  }, [])
+  }, [user?.id])
 
   return (
     <AuthContext.Provider value={{ user, loading, refresh, login, register, logout }}>

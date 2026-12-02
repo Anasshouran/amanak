@@ -7,6 +7,7 @@ import { SettingsNotifications } from "../../components/settings/SettingsNotific
 import { SettingsPrivacy } from "../../components/settings/SettingsPrivacy"
 import { ThemePicker } from "../../components/settings/ThemePicker"
 import { LocalePicker } from "../../components/settings/LocalePicker"
+import { BiometricToggle } from "../../components/settings/BiometricToggle"
 import { useRouter } from "expo-router"
 import { useAuth } from "../../state/AuthContext"
 import { api } from "../../lib/api"
@@ -157,6 +158,7 @@ export default function Settings() {
       </SettingsSection>
 
       <SettingsSection label={t("settings.section.security")}>
+        <BiometricToggle />
         <SettingsRow label={t("settings.security.twofa")} value="" onPress={() => void router.push("/2fa")} />
         <SettingsRow label={t("settings.security.vault")} value="" onPress={() => void router.push("/passwords")} />
         <SettingsRow label={t("settings.security.devices")} value="" onPress={() => void router.push("/devices")} />

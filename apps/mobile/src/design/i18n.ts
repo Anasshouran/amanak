@@ -324,6 +324,30 @@ const en: Record<string, string> = {
   // Common
   "common.none": "None",
 
+  // Offline mode (mobile-only)
+  "offline.badge": "Offline — local data",
+  "offline.cached": "You are offline. Showing data stored on this device; changes need a connection.",
+  "offline.write_blocked": "Changes need an internet connection.",
+
+  // Biometric unlock (mobile-only)
+  "settings.security.biometric": "Biometric unlock",
+  "settings.biometric.on": "On",
+  "settings.biometric.off": "Off",
+  "settings.biometric.available": "Biometric unlock is on. Your master password still works.",
+  "settings.biometric.disabled": "Biometric unlock is off.",
+  "settings.biometric.unavailable_title": "Biometrics unavailable",
+  "settings.biometric.unavailable_body": "No fingerprint or face authentication is enrolled on this device.",
+  "settings.biometric.error": "Could not change the biometric setting.",
+  "biometric.prompt.startup": "Unlock AMANAK",
+  "biometric.prompt.vault": "Unlock the password vault",
+  "biometric.prompt.confirm": "Confirm biometric unlock",
+  "biometric.unlock": "Unlock with biometrics",
+  "biometric.fallback": "Use master password",
+  "biometric.failed": "Biometric authentication failed. Use your master password instead.",
+  "biometric.signin_again": "Sign in again",
+  "biometric.gate.title": "App locked",
+  "biometric.gate.description": "Confirm your identity to open AMANAK.",
+
   // Password unlock screen (mirrors web passwords.unlock.*)
   "passwords.unlock.label": "Master password",
   "passwords.unlock.description": "The master password decrypts the vault locally.",
@@ -700,6 +724,30 @@ const ar: Record<string, string> = {
   // Common
   "common.none": "لا شيء",
 
+  // Offline mode (mobile-only)
+  "offline.badge": "غير متصل — بيانات محلية",
+  "offline.cached": "أنت غير متصل. نعرض البيانات المخزّنة على هذا الجهاز؛ التعديلات تحتاج اتصالًا.",
+  "offline.write_blocked": "التعديلات تحتاج اتصالًا بالإنترنت.",
+
+  // Biometric unlock (mobile-only)
+  "settings.security.biometric": "فتح بالبصمة أو الوجه",
+  "settings.biometric.on": "مفعّل",
+  "settings.biometric.off": "معطّل",
+  "settings.biometric.available": "تم تفعيل الفتح الحيوي. كلمة المرور الرئيسية تعمل أيضًا.",
+  "settings.biometric.disabled": "تم تعطيل الفتح الحيوي.",
+  "settings.biometric.unavailable_title": "البصمة غير متاحة",
+  "settings.biometric.unavailable_body": "لا توجد بصمة أو تعريف وجه مسجّل على هذا الجهاز.",
+  "settings.biometric.error": "تعذّر تغيير إعداد الفتح الحيوي.",
+  "biometric.prompt.startup": "فتح أمانك",
+  "biometric.prompt.vault": "فتح خزنة كلمات المرور",
+  "biometric.prompt.confirm": "تأكيد الفتح الحيوي",
+  "biometric.unlock": "فتح بالبصمة أو الوجه",
+  "biometric.fallback": "استخدام كلمة المرور الرئيسية",
+  "biometric.failed": "فشل التحقق الحيوي. استخدم كلمة المرور الرئيسية بدلًا من ذلك.",
+  "biometric.signin_again": "تسجيل الدخول من جديد",
+  "biometric.gate.title": "التطبيق مقفل",
+  "biometric.gate.description": "أكّد هويتك لفتح أمانك.",
+
   // Password unlock screen
   "passwords.unlock.label": "كلمة المرور الرئيسية",
   "passwords.unlock.description": "كلمة المرور الرئيسية تقوم بفك تشفير الخزنة محليًا.",
@@ -783,6 +831,27 @@ export const mobileOnlyKeys = [
   "twofa.actions",
   // Camera permission prompt: the web add-flow uploads a photo instead.
   "2fa.add.allowCamera",
+  // Offline mode and biometric unlock are native-app concerns.
+  "offline.badge",
+  "offline.cached",
+  "offline.write_blocked",
+  "settings.security.biometric",
+  "settings.biometric.on",
+  "settings.biometric.off",
+  "settings.biometric.available",
+  "settings.biometric.disabled",
+  "settings.biometric.unavailable_title",
+  "settings.biometric.unavailable_body",
+  "settings.biometric.error",
+  "biometric.prompt.startup",
+  "biometric.prompt.vault",
+  "biometric.prompt.confirm",
+  "biometric.unlock",
+  "biometric.fallback",
+  "biometric.failed",
+  "biometric.signin_again",
+  "biometric.gate.title",
+  "biometric.gate.description",
 ]
 
 /**

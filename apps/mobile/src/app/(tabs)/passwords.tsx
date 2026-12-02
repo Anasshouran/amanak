@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Alert, Clipboard, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native"
+import { useFocusEffect } from "@react-navigation/native"
 import type { PasswordEntry, PasswordVaultProfile } from "@amanak/shared-types"
 import { Header } from "../../components/Header"
 import { VaultLockScreenMobile } from "../../components/vault/VaultLockScreenMobile"
@@ -13,6 +14,16 @@ import { decryptPayload, encryptPayload } from "../../lib/vault/passwordPayload"
 import { randomBytes } from "../../lib/vault/random"
 import { aadFromEntryId, deriveKeyBytes } from "../../lib/vault/vault"
 import { createVerification, verifyKey } from "../../lib/vault/verification"
+import { useAuth } from "../../state/AuthContext"
+import { clearCached, readCached, writeCached } from "../../lib/offlineCache"
+import {
+  authenticateWithBiometrics,
+  forgetVaultKey,
+  getBiometricStatus,
+  isBiometricEnabled,
+  loadVaultKey,
+  rememberVaultKey,
+} from "../../lib/biometrics"
 
 const AUTO_LOCK_MS = 5 * 60 * 1000
 const MIN_PASSWORD_LENGTH = 12
@@ -68,8 +79,11 @@ function ScreenShell({ title, children }: { title: string; children: React.React
 export default function Passwords() {
   const tokens = useTokens()
   const { t, isRTL } = useLocale()
+  const { user } = useAuth()
 
   const [profile, setProfile] = useState<PasswordVaultProfile | null>(null)
+  const [offline, setOffline] = useState(false)
+  const [biometricAvailable, setBiometricAvailable] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [key, setKey] = useState<Uint8Array | null>(null)
@@ -81,21 +95,64 @@ export default function Passwords() {
   const [deleteAccountPassword, setDeleteAccountPassword] = useState("")
 
   const loadProfile = useCallback(async () => {
+    const userId = user?.id
+    if (!userId) return
     setLoading(true)
     setError(null)
     try {
-      setProfile(await api.getPasswordVaultProfile())
+      const remote = await api.getPasswordVaultProfile()
+      await writeCached("passwordProfile", userId, remote)
+      setOffline(false)
+      setProfile(remote)
+      // Prime the offline cache even while the vault is locked. These are
+      // encrypted blobs; without the derived key they reveal nothing.
+      try {
+        const remoteEntries = await api.listPasswordEntries()
+        await writeCached("passwordEntries", userId, remoteEntries)
+        setEntries(remoteEntries)
+      } catch {
+        /* unlock will retry through reloadEntries */
+      }
     } catch (err) {
-      if (errorCode(err) === "not_found") setProfile(null)
-      else setError(messageOf(err, t("common.error")))
+      if (errorCode(err) === "not_found") {
+        await clearCached("passwordProfile", userId)
+        await clearCached("passwordEntries", userId)
+        setOffline(false)
+        setProfile(null)
+        setEntries([])
+      } else {
+        // Offline: the profile is public metadata (salt + verification blob)
+        // and is safe to keep locally. The master key is never cached here.
+        const cached = await readCached<PasswordVaultProfile>("passwordProfile", userId)
+        if (cached) {
+          setProfile(cached)
+          setOffline(true)
+        } else {
+          setError(messageOf(err, t("common.error")))
+        }
+      }
     } finally {
       setLoading(false)
     }
-  }, [t])
+  }, [t, user?.id])
 
   useEffect(() => {
     void loadProfile()
   }, [loadProfile])
+
+  // The Settings toggle is on another tab, so re-read it whenever this screen
+  // regains focus rather than only when the user id changes.
+  useFocusEffect(
+    useCallback(() => {
+      let active = true
+      void Promise.all([isBiometricEnabled(), getBiometricStatus()]).then(([enabled, status]) => {
+        if (active) setBiometricAvailable(enabled && status.available && !!user)
+      })
+      return () => {
+        active = false
+      }
+    }, [user]),
+  )
 
   const lock = useCallback(() => {
     setKey(null)
@@ -125,15 +182,41 @@ export default function Passwords() {
     const ok = verifyKey(derivedKey, b64Decode(profile.verification_iv), b64Decode(profile.verification_ciphertext))
     if (!ok) throw new Error("wrong_password")
     setKey(derivedKey)
+    // Only keystore-backed when the user explicitly enabled biometrics.
+    if (user) await rememberVaultKey(user.id, derivedKey)
+  }
+
+  async function unlockWithBiometrics(): Promise<boolean> {
+    if (!user) return false
+    const ok = await authenticateWithBiometrics(t("biometric.prompt.vault"))
+    if (!ok) return false
+    const cachedKey = await loadVaultKey(user.id)
+    if (!cachedKey) return false
+    setKey(cachedKey)
+    return true
   }
 
   async function reloadEntries() {
+    const userId = user?.id
+    if (!userId) return
     setLoading(true)
     setError(null)
     try {
-      setEntries(await api.listPasswordEntries())
+      const remote = await api.listPasswordEntries()
+      await writeCached("passwordEntries", userId, remote)
+      setOffline(false)
+      setEntries(remote)
     } catch (err) {
-      setError(messageOf(err, t("common.error")))
+      // Entries are already encrypted blobs; caching them locally keeps the
+      // vault readable without a connection.
+      const cached = await readCached<PasswordEntry[]>("passwordEntries", userId)
+      if (cached) {
+        setEntries(cached)
+        setOffline(true)
+      } else {
+        setEntries([])
+        setError(messageOf(err, t("common.error")))
+      }
     } finally {
       setLoading(false)
     }
@@ -220,12 +303,17 @@ export default function Passwords() {
 
   async function deleteVault() {
     await api.deletePasswordVaultProfile(deleteAccountPassword)
+    if (user) {
+      await clearCached("passwordProfile", user.id)
+      await clearCached("passwordEntries", user.id)
+      await forgetVaultKey(user.id)
+    }
     setDeleteVaultOpen(false)
     setDeleteAccountPassword("")
     setKey(null)
     setProfile(null)
     setEntries([])
-    await reloadEntries()
+    setOffline(false)
   }
 
   if (loading) {
@@ -261,8 +349,10 @@ export default function Passwords() {
             verification_iv: b64Encode(verification.iv),
             verification_ciphertext: b64Encode(verification.ciphertext),
           })
+          if (user) await writeCached("passwordProfile", user.id, created)
           setProfile(created)
           setKey(derivedKey)
+          if (user) await rememberVaultKey(user.id, derivedKey)
         }} />
       </ScreenShell>
     )
@@ -271,7 +361,15 @@ export default function Passwords() {
   if (!key) {
     return (
       <ScreenShell title={t("vault.locked.title")}>
-        <VaultLockScreenMobile profile={profile} autoLockNotice={!!notice} onUnlocked={() => { setNotice(null) }} verify={unlockKey} />
+        {offline ? <Text style={{ color: tokens.c.warning }}>{t("offline.cached")}</Text> : null}
+        <VaultLockScreenMobile
+          profile={profile}
+          autoLockNotice={!!notice}
+          onUnlocked={() => { setNotice(null) }}
+          verify={unlockKey}
+          biometricAvailable={biometricAvailable}
+          onBiometricUnlock={unlockWithBiometrics}
+        />
       </ScreenShell>
     )
   }
@@ -281,6 +379,7 @@ export default function Passwords() {
       <View style={{ gap: tokens.space[2] }}>
         <Text style={{ color: tokens.c.textStrong, fontWeight: "700", fontSize: tokens.size.lg }}>{t("vault.title")}</Text>
         <Text style={{ color: tokens.c.muted }}>{t("vault.subtitle")}</Text>
+        {offline ? <Text style={{ color: tokens.c.warning }}>{t("offline.cached")}</Text> : null}
       </View>
 
       <View style={{ flexDirection: isRTL ? "row-reverse" : "row", justifyContent: "space-between", alignItems: "center", gap: tokens.space[3] }}>

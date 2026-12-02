@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from "react-native"
 import type { TwoFactorEntry } from "@amanak/shared-types"
 import { api } from "../../lib/api"
+import { clearCached, readCached, writeCached } from "../../lib/offlineCache"
+import { useAuth } from "../../state/AuthContext"
 import { b64Decode } from "../../lib/vault/bytes"
 import { generateTotp, totpSecondsRemaining } from "../../lib/vault/totp"
 import { aadFromEntryId, decryptWithIv } from "../../lib/vault/vault"
@@ -58,8 +60,10 @@ export function TwoFactorListMobile({
 }: TwoFactorListMobileProps) {
   const tokens = useTokens()
   const { t, isRTL } = useLocale()
+  const { user } = useAuth()
 
   const [entries, setEntries] = useState<TwoFactorEntry[]>([])
+  const [offline, setOffline] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [now, setNow] = useState(Date.now())
@@ -67,16 +71,28 @@ export function TwoFactorListMobile({
   const [tab, setTab] = useState<Tab>("apps")
 
   const load = useCallback(async () => {
+    const userId = user?.id
+    if (!userId) return
     setLoading(true)
     setError(null)
     try {
-      setEntries(await api.listTwoFactorEntries())
+      const remote = await api.listTwoFactorEntries()
+      await writeCached("twofaEntries", userId, remote)
+      setOffline(false)
+      setEntries(remote)
     } catch (err) {
-      setError(messageOf(err, t("common.error")))
+      const cached = await readCached<TwoFactorEntry[]>("twofaEntries", userId)
+      if (cached) {
+        setEntries(cached)
+        setOffline(true)
+      } else {
+        setEntries([])
+        setError(messageOf(err, t("common.error")))
+      }
     } finally {
       setLoading(false)
     }
-  }, [t])
+  }, [t, user?.id])
 
   useEffect(() => {
     void load()
@@ -121,6 +137,10 @@ export function TwoFactorListMobile({
   )
 
   function confirmDelete(entry: TwoFactorEntry) {
+    if (offline) {
+      Alert.alert(t("offline.write_blocked"))
+      return
+    }
     Alert.alert(
       t("twofa.delete_entry.confirm_title"),
       `${t("twofa.delete_entry.confirm_body")}\n\n${entry.label}`,
@@ -150,7 +170,10 @@ export function TwoFactorListMobile({
         text: t("actions.delete"),
         style: "destructive",
         onPress: () => {
-          void api.deleteTwoFactorProfile().then(onVaultDeleted)
+          void api.deleteTwoFactorProfile().then(() => {
+            if (user) void clearCached("twofaEntries", user.id)
+            onVaultDeleted()
+          })
         },
       },
     ])

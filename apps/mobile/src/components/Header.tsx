@@ -11,6 +11,7 @@ import { useTokens } from "../design/tokens"
 import { useContext_ } from "../design/ContextProvider"
 import { ContextBadge } from "./ContextBadge"
 import { ContextSwitcher } from "./ContextSwitcher"
+import { OfflineBadge } from "./OfflineBadge"
 
 export type HeaderProps = {
   /** Contextual page title, rendered at the start side. */
@@ -85,6 +86,7 @@ export function Header({ title }: HeaderProps) {
         borderBottomColor: tokens.c.border,
       }}
     >
+      <OfflineBadge />
       <View
         style={{
           height: HEADER_HEIGHT,

@@ -6,8 +6,9 @@ import { ContextProvider } from "../design/ContextProvider"
 import { ThemeProvider, useTheme } from "../design/ThemeProvider"
 import { AuthProvider, useAuth } from "../state/AuthContext"
 import { registerForPush, setupNotificationTapHandler } from "../lib/push"
+import { AppLockGate } from "../components/AppLockGate"
 import { useRouter } from "expo-router"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useFonts } from "expo-font"
 import {
   Cairo_400Regular,
@@ -26,12 +27,16 @@ function ThemedStatusBar() {
 function PushRegistrar() {
   const { user } = useAuth()
   const router = useRouter()
+  const registeredFor = useRef<number | null>(null)
   useEffect(() => {
-    if (user) {
-      void registerForPush()
-    }
-    setupNotificationTapHandler((path: string) => router.push(path as any))
-  }, [user, router])
+    const unsubscribe = setupNotificationTapHandler((path: string) => router.push(path as any))
+    return unsubscribe
+  }, [router])
+  useEffect(() => {
+    if (!user || registeredFor.current === user.id) return
+    registeredFor.current = user.id
+    void registerForPush()
+  }, [user])
   return null
 }
 
@@ -66,6 +71,7 @@ export default function RootLayout() {
             <ContextProvider>
               <ThemedStatusBar />
               <PushRegistrar />
+              <AppLockGate>
               <Stack>
                 {/* `/` is only an auth-aware redirect — no header over it. */}
                 <Stack.Screen name="index" options={{ headerShown: false }} />
@@ -76,6 +82,7 @@ export default function RootLayout() {
                 {/* Legacy `/vault` deep link → `/2fa` (P17.6b rename). */}
                 <Stack.Screen name="vault" options={{ headerShown: false }} />
               </Stack>
+              </AppLockGate>
             </ContextProvider>
           </AuthProvider>
         </LocaleProvider>

@@ -13,6 +13,10 @@ export type VaultLockScreenMobileProps = {
   autoLockNotice?: boolean
   onUnlocked: () => void
   verify: (password: string, profile: PasswordVaultProfile) => Promise<void>
+  /** Biometrics are offered only when opted in and enrolled on this device. */
+  biometricAvailable?: boolean
+  /** Must load the keystore-backed key and return true on success. */
+  onBiometricUnlock?: () => Promise<boolean>
 }
 
 /**
@@ -27,6 +31,8 @@ export function VaultLockScreenMobile({
   autoLockNotice = false,
   onUnlocked,
   verify,
+  biometricAvailable = false,
+  onBiometricUnlock,
 }: VaultLockScreenMobileProps) {
   const tokens = useTokens()
   const { t, isRTL } = useLocale()
@@ -82,6 +88,19 @@ export function VaultLockScreenMobile({
 
   const align: "left" | "right" = isRTL ? "right" : "left"
 
+  async function biometricUnlock() {
+    if (!onBiometricUnlock || busy || locked) return
+    setBusy(true)
+    setError(null)
+    try {
+      const ok = await onBiometricUnlock()
+      if (ok) onUnlocked()
+      else setError(t("biometric.failed"))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <ScrollView
       contentContainerStyle={{
@@ -115,6 +134,26 @@ export function VaultLockScreenMobile({
           <Text style={{ color: tokens.c.warning, textAlign: align }}>{t("vault.autoLocked")}</Text>
         )}
       </View>
+
+      {biometricAvailable && onBiometricUnlock ? (
+        <Pressable
+          accessibilityRole="button"
+          disabled={busy || locked}
+          onPress={() => void biometricUnlock()}
+          style={{
+            backgroundColor: tokens.c.surface2,
+            borderWidth: 1,
+            borderColor: tokens.c.brand,
+            borderRadius: tokens.radius.md,
+            paddingVertical: tokens.space[3],
+            alignItems: "center",
+            opacity: busy || locked ? 0.6 : 1,
+            width: "100%",
+          }}
+        >
+          <Text style={{ color: tokens.c.brand, fontWeight: "700" }}>{t("biometric.unlock")}</Text>
+        </Pressable>
+      ) : null}
 
       <View style={{ gap: tokens.space[2], width: "100%" }}>
         <TextInput

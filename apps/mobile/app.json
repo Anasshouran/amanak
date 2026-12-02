@@ -15,7 +15,10 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.amanak.app"
+      "bundleIdentifier": "com.amanak.app",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "AMANAK uses Face ID to unlock the app and your password vault."
+      }
     },
     "android": {
       "package": "com.amanak.app",

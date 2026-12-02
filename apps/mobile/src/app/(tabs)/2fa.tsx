@@ -15,7 +15,9 @@ import { Header } from "../../components/Header"
 import { TwoFactorListMobile } from "../../components/twofa/TwoFactorListMobile"
 import { useLocale } from "../../design/LocaleProvider"
 import { useTokens } from "../../design/tokens"
+import { useAuth } from "../../state/AuthContext"
 import { api } from "../../lib/api"
+import { clearCached, readCached, writeCached } from "../../lib/offlineCache"
 import { decode as base32Decode } from "../../lib/vault/base32"
 import { b64Decode, b64Encode } from "../../lib/vault/bytes"
 import { randomBytes } from "../../lib/vault/random"
@@ -81,8 +83,10 @@ function ScreenShell({ title, children }: { title: string; children: ReactNode }
 export default function TwoFactor() {
   const tokens = useTokens()
   const { t } = useLocale()
+  const { user } = useAuth()
 
   const [profile, setProfile] = useState<TwoFactorProfile | null>(null)
+  const [offline, setOffline] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [key, setKey] = useState<Uint8Array | null>(null)
@@ -92,17 +96,41 @@ export default function TwoFactor() {
   const [editTarget, setEditTarget] = useState<TwoFactorEntry | null>(null)
 
   const loadProfile = useCallback(async () => {
+    const userId = user?.id
+    if (!userId) return
     setLoading(true)
     setError(null)
     try {
-      setProfile(await api.getTwoFactorProfile())
+      const remote = await api.getTwoFactorProfile()
+      await writeCached("twofaProfile", userId, remote)
+      setOffline(false)
+      setProfile(remote)
+      // Prime the encrypted-entry cache before the user even unlocks.
+      try {
+        const remoteEntries = await api.listTwoFactorEntries()
+        await writeCached("twofaEntries", userId, remoteEntries)
+      } catch {
+        /* unlock will retry through the list */
+      }
     } catch (err) {
-      if (errorCode(err) === "not_found") setProfile(null)
-      else setError(messageOf(err, t("common.error")))
+      if (errorCode(err) === "not_found") {
+        await clearCached("twofaProfile", userId)
+        await clearCached("twofaEntries", userId)
+        setOffline(false)
+        setProfile(null)
+      } else {
+        const cached = await readCached<TwoFactorProfile>("twofaProfile", userId)
+        if (cached) {
+          setProfile(cached)
+          setOffline(true)
+        } else {
+          setError(messageOf(err, t("common.error")))
+        }
+      }
     } finally {
       setLoading(false)
     }
-  }, [t])
+  }, [t, user?.id])
 
   useEffect(() => {
     void loadProfile()
@@ -151,6 +179,7 @@ export default function TwoFactor() {
     return (
       <SetupScreen
         onCreated={(created, derivedKey) => {
+          if (user) void writeCached("twofaProfile", user.id, created)
           setProfile(created)
           setKey(derivedKey)
         }}
@@ -159,7 +188,7 @@ export default function TwoFactor() {
   }
 
   if (!key) {
-    return <UnlockScreen profile={profile} onUnlocked={setKey} />
+    return <UnlockScreen profile={profile} onUnlocked={setKey} userId={user?.id} offline={offline} />
   }
 
   return (
@@ -178,6 +207,11 @@ export default function TwoFactor() {
           {notice}
         </Text>
       ) : null}
+      {offline ? (
+        <Text style={{ color: tokens.c.warning, backgroundColor: tokens.c.surface2, paddingHorizontal: tokens.space[4], paddingVertical: tokens.space[2] }}>
+          {t("offline.cached")}
+        </Text>
+      ) : null}
 
       <TwoFactorListMobile
         vaultKey={key}
@@ -188,9 +222,14 @@ export default function TwoFactor() {
           lock()
         }}
         onVaultDeleted={() => {
+          if (user) {
+            void clearCached("twofaProfile", user.id)
+            void clearCached("twofaEntries", user.id)
+          }
           setKey(null)
           setProfile(null)
           setNotice(null)
+          setOffline(false)
         }}
         onAdd={() => setAddOpen(true)}
         onEdit={setEditTarget}
@@ -336,9 +375,13 @@ function SetupScreen({
 function UnlockScreen({
   profile,
   onUnlocked,
+  userId,
+  offline,
 }: {
   profile: TwoFactorProfile
   onUnlocked: (key: Uint8Array) => void
+  userId?: number
+  offline?: boolean
 }) {
   const tokens = useTokens()
   const { t, isRTL } = useLocale()
@@ -367,7 +410,13 @@ function UnlockScreen({
       await new Promise((resolve) => setTimeout(resolve, 0))
       const salt = b64Decode(profile.kdf_salt)
       const derivedKey = deriveKeyBytes(password, salt, profile.kdf_iterations)
-      const entries = await api.listTwoFactorEntries()
+      let entries: TwoFactorEntry[]
+      try {
+        entries = await api.listTwoFactorEntries()
+        if (userId) await writeCached("twofaEntries", userId, entries)
+      } catch {
+        entries = (userId ? await readCached<TwoFactorEntry[]>("twofaEntries", userId) : null) ?? []
+      }
       if (entries.length > 0) {
         decryptWithIv(
           derivedKey,
@@ -412,6 +461,7 @@ function UnlockScreen({
     <ScreenShell title={t("2fa.title")}>
       <Text style={S.h1}>{t("2fa.unlock.title")}</Text>
       <Text style={S.desc}>{t("2fa.unlock.description")}</Text>
+      {offline ? <Text style={{ color: tokens.c.warning }}>{t("offline.cached")}</Text> : null}
 
       <TextInput
         accessibilityLabel={t("2fa.setup.master")}
