@@ -144,7 +144,16 @@ export AMANAK_RELEASE_KEY_ALIAS="$KEY_ALIAS"
 export AMANAK_RELEASE_KEY_PASSWORD="$KEY_PASSWORD"
 
 cd android
+# Phones are arm64; limiting the ABI list keeps a local test build fast and
+# memory-friendly. Unset it for a build that must run on every device.
+GRADLE_ARGS=()
+if [ -n "${AMANAK_RN_ARCHS:-}" ]; then
+  echo "==> architectures: $AMANAK_RN_ARCHS"
+  GRADLE_ARGS+=("-PreactNativeArchitectures=$AMANAK_RN_ARCHS")
+fi
 ./gradlew assembleRelease --no-daemon -q \
+  --max-workers="${AMANAK_GRADLE_WORKERS:-4}" \
+  "${GRADLE_ARGS[@]}" \
   -Dorg.gradle.internal.http.socketTimeout=300000 \
   -Dorg.gradle.internal.http.connectionTimeout=120000 \
   -Dorg.gradle.internal.repository.max.retries=10 \

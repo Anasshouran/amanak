@@ -72,16 +72,16 @@ export default function RootLayout() {
               <ThemedStatusBar />
               <PushRegistrar />
               <AppLockGate>
-              <Stack>
-                {/* `/` is only an auth-aware redirect — no header over it. */}
-                <Stack.Screen name="index" options={{ headerShown: false }} />
-                <Stack.Screen name="welcome" options={{ title: "AMANAK أمانك" }} />
-                <Stack.Screen name="login" options={{ title: "Sign in" }} />
-                <Stack.Screen name="register" options={{ title: "Register" }} />
-                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                {/* Legacy `/vault` deep link → `/2fa` (P17.6b rename). */}
-                <Stack.Screen name="vault" options={{ headerShown: false }} />
-              </Stack>
+                <Stack>
+                  {/* `/` is only an auth-aware redirect — no header over it. */}
+                  <Stack.Screen name="index" options={{ headerShown: false }} />
+                  <Stack.Screen name="welcome" options={{ title: "AMANAK أمانك" }} />
+                  <Stack.Screen name="login" options={{ title: "Sign in" }} />
+                  <Stack.Screen name="register" options={{ title: "Register" }} />
+                  <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                  {/* Legacy `/vault` deep link → `/2fa` (P17.6b rename). */}
+                  <Stack.Screen name="vault" options={{ headerShown: false }} />
+                </Stack>
               </AppLockGate>
             </ContextProvider>
           </AuthProvider>
