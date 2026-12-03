@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Plan, Subscription, UsageCounter
+from .models import Payment, Plan, Subscription, UsageCounter
 
 
 @admin.register(Plan)
@@ -48,3 +48,21 @@ class UsageCounterAdmin(admin.ModelAdmin):
     list_filter = ("feature", "period_start")
     search_fields = ("user__email",)
     readonly_fields = ("user", "feature", "period_start", "count")
+
+
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = (
+        "client_reference_id",
+        "user",
+        "plan",
+        "period",
+        "amount",
+        "currency",
+        "status",
+        "provider_payment_id",
+        "created_at",
+    )
+    list_filter = ("status", "provider", "plan", "period", "currency")
+    search_fields = ("user__email", "client_reference_id", "provider_payment_id")
+    readonly_fields = ("raw_create_response", "raw_webhook_payload", "created_at", "updated_at")

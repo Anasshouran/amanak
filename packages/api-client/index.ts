@@ -45,6 +45,8 @@ import type {
   PasswordVaultProfile,
   Plan,
   PlanChangeResponse,
+  PaymentCreateInput,
+  PaymentCreateResponse,
   PlanId,
   ScanResponse,
   ScanResultRecord,
@@ -740,6 +742,11 @@ export class ApiClient {
 
   getBillingUsage() {
     return this.request<BillingUsage>("GET", "/billing/usage/")
+  }
+
+  // ---- local payments (YallaPaySudan) ----
+  createBillingPayment(body: PaymentCreateInput) {
+    return this.request<PaymentCreateResponse>("POST", "/billing/payments/create/", body)
   }
 
   // ---- staff dashboard (P13.2) ----

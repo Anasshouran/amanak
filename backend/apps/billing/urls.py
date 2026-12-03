@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import BillingViewSet
+from .views import BillingViewSet, yallapay_webhook
 
 urlpatterns = [
     path("plans/", BillingViewSet.as_view({"get": "plans"}), name="billing-plans"),
@@ -9,4 +9,6 @@ urlpatterns = [
     path("subscription/cancel/", BillingViewSet.as_view({"post": "cancel"}), name="billing-cancel"),
     path("subscription/resume/", BillingViewSet.as_view({"post": "resume"}), name="billing-resume"),
     path("usage/", BillingViewSet.as_view({"get": "usage"}), name="billing-usage"),
+    path("payments/create/", BillingViewSet.as_view({"post": "create_payment"}), name="billing-payment-create"),
+    path("webhooks/yallapay/", yallapay_webhook, name="billing-yallapay-webhook"),
 ]

@@ -78,6 +78,7 @@ export default function RootLayout() {
                   <Stack.Screen name="welcome" options={{ title: "AMANAK أمانك" }} />
                   <Stack.Screen name="login" options={{ title: "Sign in" }} />
                   <Stack.Screen name="register" options={{ title: "Register" }} />
+                  <Stack.Screen name="upgrade" options={{ title: "Upgrade" }} />
                   <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
                   {/* Legacy `/vault` deep link → `/2fa` (P17.6b rename). */}
                   <Stack.Screen name="vault" options={{ headerShown: false }} />

@@ -112,6 +112,26 @@ ME_EXPORT_RATE = _resolve_throttle_rate(
 
 PUSH_ENABLED = os.environ.get("PUSH_ENABLED", "false").lower() == "true"
 
+# YallaPaySudan — local payment gateway (sandbox by default; secrets via env).
+YALLAPAY_ENABLED = os.environ.get("YALLAPAY_ENABLED", "false").lower() == "true"
+YALLAPAY_BASE_URL = os.environ.get(
+    "YALLAPAY_BASE_URL", "https://gateway-dev.yallapaysudan.com/api/v1"
+).rstrip("/")
+YALLAPAY_API_KEY = os.environ.get("YALLAPAY_API_KEY", "")
+YALLAPAY_WEBHOOK_SECRET = os.environ.get("YALLAPAY_WEBHOOK_SECRET", "")
+YALLAPAY_SUCCESS_URL = os.environ.get("YALLAPAY_SUCCESS_URL", "")
+YALLAPAY_FAILED_URL = os.environ.get("YALLAPAY_FAILED_URL", "")
+YALLAPAY_CURRENCY = os.environ.get("YALLAPAY_CURRENCY", "SDG")
+# JSON object mapping plan_id -> {monthly: <amount>, yearly: <amount>} in YALLAPAY_CURRENCY.
+# Example: {"pro":{"monthly":5000,"yearly":50000},"business":{"monthly":15000,"yearly":150000}}
+_YALLAPAY_PLAN_AMOUNTS_RAW = os.environ.get("YALLAPAY_PLAN_AMOUNTS", "")
+try:
+    import json as _json
+
+    YALLAPAY_PLAN_AMOUNTS = _json.loads(_YALLAPAY_PLAN_AMOUNTS_RAW) if _YALLAPAY_PLAN_AMOUNTS_RAW else {}
+except Exception:
+    YALLAPAY_PLAN_AMOUNTS = {}
+
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",") if os.environ.get("DJANGO_ALLOWED_HOSTS") else ["*"]
 
 
@@ -498,6 +518,8 @@ REST_FRAMEWORK = {
         "awareness_answer_user": "60/min",
         "billing_read_user": "120/min",
         "billing_write_user": "30/min",
+        "billing_payment_user": "10/min",
+        "billing_webhook_ip": "60/min",
         "billing_org_usage_user": "30/min",
         "staff_read_user": "240/min",
         "staff_write_user": "60/min",

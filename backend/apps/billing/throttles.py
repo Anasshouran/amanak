@@ -18,5 +18,17 @@ class BillingWriteUserRateThrottle(_UserScopedThrottle):
     scope = "billing_write_user"
 
 
+class BillingPaymentUserRateThrottle(_UserScopedThrottle):
+    scope = "billing_payment_user"
+
+
+class BillingWebhookIPRateThrottle(SimpleRateThrottle):
+    scope = "billing_webhook_ip"
+
+    def get_cache_key(self, request, view):
+        ident = self.get_ident(request)
+        return self.cache_format % {"scope": self.scope, "ident": ident}
+
+
 class BillingOrgUsageUserRateThrottle(_UserScopedThrottle):
     scope = "billing_org_usage_user"

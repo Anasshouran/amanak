@@ -570,6 +570,36 @@ export type PlanChangeResponse = {
   subscription: Subscription
 }
 
+// Local payment gateway (YallaPaySudan)
+export type PaymentStatus =
+  | "pending"
+  | "successful"
+  | "failed"
+  | "cancelled"
+  | "revoked"
+  | "expired"
+  | "unknown"
+
+export type Payment = {
+  id: number
+  status: PaymentStatus
+  plan_id: PlanId
+  period: BillingPeriod
+  amount: string
+  currency: string
+  client_reference_id: string
+  payment_url: string
+}
+
+export type PaymentCreateInput = {
+  plan_id: PlanId
+  period?: BillingPeriod
+  success_url?: string
+  failed_url?: string
+}
+
+export type PaymentCreateResponse = Payment
+
 // ---- staff / moderation / tickets (P13.1 API, consumed by P13.2 UI) ----
 
 export type Paginated<T> = {
