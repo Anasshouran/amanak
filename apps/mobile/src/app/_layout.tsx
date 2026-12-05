@@ -41,11 +41,12 @@ function PushRegistrar() {
 }
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Cairo_400Regular,
     Cairo_600SemiBold,
     Cairo_700Bold,
   })
+  const [fontTimeout, setFontTimeout] = useState(false)
 
   // When the runtime API override is enabled (test builds), load any saved
   // override before rendering children so the first request already points at
@@ -62,7 +63,14 @@ export default function RootLayout() {
     }
   }, [])
 
-  if (!fontsLoaded || !apiReady) return null
+  useEffect(() => {
+    const t = setTimeout(() => setFontTimeout(true), 3000)
+    return () => clearTimeout(t)
+  }, [])
+
+  const fontsReady = fontsLoaded || !!fontError || fontTimeout
+
+  if (!fontsReady || !apiReady) return null
   return (
     <SafeAreaProvider>
       <ThemeProvider>
