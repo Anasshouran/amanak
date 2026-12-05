@@ -164,6 +164,10 @@ export default function Settings() {
         <SettingsRow label={t("settings.security.devices")} value="" onPress={() => void router.push("/devices")} />
       </SettingsSection>
 
+      <SettingsSection label={t("settings.section.subscription")}>
+        <SettingsRow label={t("settings.subscription.upgrade")} value="" onPress={() => void router.push("/upgrade" as import("expo-router").Href)} />
+      </SettingsSection>
+
       <SettingsSection label={t("settings.section.notifications")}>
         <SettingsNotifications />
       </SettingsSection>
