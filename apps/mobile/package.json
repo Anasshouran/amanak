@@ -13,11 +13,11 @@
   },
   "dependencies": {
     "@amanak/api-client": "0.1.0",
-    "@react-native/virtualized-lists": "0.76.7",
     "@amanak/shared-types": "0.1.0",
     "@expo-google-fonts/cairo": "^0.4.2",
     "@noble/ciphers": "2.4.0",
     "@noble/hashes": "2.4.0",
+    "@react-native/virtualized-lists": "0.76.7",
     "expo": "~52.0.0",
     "expo-asset": "~11.0.5",
     "expo-camera": "~16.0.10",
@@ -49,6 +49,6 @@
     "@types/react": "~18.3.12",
     "@types/react-dom": "~18.3.1",
     "typescript": "~5.3.3",
-    "vitest": "^3.2.7"
+    "vitest": "^4.1.12"
   }
 }

@@ -14,12 +14,34 @@
     "@amanak/mobile": {
       "react-native": "0.76.7"
     },
-    "@xmldom/xmldom": "^0.9.12"
+    "@xmldom/xmldom": "^0.9.12",
+    "execa@1.0.0": {
+      "cross-spawn": "6.0.10"
+    },
+    "foreground-child": {
+      "cross-spawn": "7.1.1"
+    },
+    "@expo/spawn-async": {
+      "cross-spawn": "7.1.1"
+    },
+    "execa@5.1.1": {
+      "cross-spawn": "7.1.1"
+    },
+    "react-devtools-core": {
+      "ws": "7.5.14"
+    },
+    "postcss": "8.5.33",
+    "@expo/cli": {
+      "undici": "6.29.1"
+    },
+    "jsdom": {
+      "undici": "7.30.1"
+    }
   },
   "devDependencies": {
     "@types/react": "^18.3.31",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "vitest": "^3.2.7"
+    "vitest": "^4.1.12"
   }
 }
