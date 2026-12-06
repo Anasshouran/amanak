@@ -841,7 +841,7 @@ function ScanView({
           style={StyleSheet.absoluteFill}
           facing="back"
           barcodeScannerSettings={{ barcodeTypes: ["qr"] }}
-          onBarcodeScanned={({ data }) => {
+          onBarcodeScanned={({ data }: { data: string }) => {
             if (handledRef.current) return
             handledRef.current = true
             onScanned(data)
