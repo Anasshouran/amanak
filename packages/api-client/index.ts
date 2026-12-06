@@ -994,6 +994,25 @@ export class ApiClient {
     )
   }
 
+  // ---- legal (B2B) ----
+  listLegalDocuments() {
+    return this.request<any[]>("GET", "/legal/documents/")
+  }
+  getLegalDocument(type: string, lang: string = "en") {
+    return this.request<any>("GET", `/legal/documents/${type}/?lang=${encodeURIComponent(lang)}`)
+  }
+  acceptLegalDocument(organizationId: string, documentId: number) {
+    return this.request<any>("POST", "/legal/accept/", { organization_id: organizationId, document_id: documentId })
+  }
+
+  // ---- org reports (B2B) ----
+  listOrgReports(orgId: string) {
+    return this.request<{count:number; results:any[]}>("GET", `/organizations/${orgId}/reports/`)
+  }
+  generateOrgReport(orgId: string, payload: {type: string; period_start?: string; period_end?: string}) {
+    return this.request<any>("POST", `/organizations/${orgId}/reports/generate/`, payload)
+  }
+
   listOrgAudit(
     orgId: string,
     params?: { action?: string; actor?: string; limit?: number; offset?: number },

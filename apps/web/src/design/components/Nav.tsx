@@ -346,6 +346,12 @@ export function Nav({
             <NavItem to="/org" labelKey="nav.organization" icon={IconUsers} />
           )}
           {inOrgContext && (orgRole === "owner" || orgRole === "admin" || orgRole === "auditor") && (
+            <NavItem to="/org/reports" labelKey="nav.org_reports" icon={IconAudit} />
+          )}
+          {inOrgContext && (orgRole === "owner" || orgRole === "admin" || orgRole === "auditor") && (
+            <NavItem to="/org/settings" labelKey="nav.org_settings" icon={IconSettings} />
+          )}
+          {inOrgContext && (orgRole === "owner" || orgRole === "admin" || orgRole === "auditor") && (
             <NavItem to="/org/audit" labelKey="nav.audit_log" icon={IconAudit} />
           )}
           {PERSONAL_LINKS.map(({ to, key, icon, end }) => (

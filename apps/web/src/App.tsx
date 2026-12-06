@@ -23,6 +23,8 @@ import { Billing } from "./pages/Billing"
 import { Settings } from "./pages/Settings"
 import { NotFound } from "./pages/NotFound"
 import { OrgDashboard } from "./pages/OrgDashboard"
+import { OrgReports } from "./pages/OrgReports"
+import { OrgSettings } from "./pages/OrgSettings"
 import { OrgAwareness } from "./pages/OrgAwareness"
 import { Organizations } from "./pages/Organizations"
 import { OrgAudit } from "./pages/OrgAudit"
@@ -182,6 +184,8 @@ export function App() {
         />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/org" element={<OrgDashboard />} />
+        <Route path="/org/reports" element={<OrgReports />} />
+        <Route path="/org/settings" element={<OrgSettings />} />
         <Route path="/org/awareness" element={<OrgAwareness />} />
         <Route path="/organizations" element={<Organizations />} />
         <Route path="/staff/organizations" element={<Organizations />} />

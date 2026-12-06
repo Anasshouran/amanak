@@ -32,6 +32,8 @@ export const ar: Record<string, string> = {
   "nav.billing": "الفواتير",
   "nav.organization": "المؤسسة",
   "nav.audit_log": "سجل التدقيق",
+  "nav.org_reports": "التقارير",
+  "nav.org_settings": "إعدادات المؤسسة",
   "nav.upgrade.title": "الترقية إلى برو",
   "nav.upgrade.subtitle": "افتح الذكاء الاصطناعي والعائلة والفحص غير المحدود.",
   "nav.upgrade.action": "ترقية",

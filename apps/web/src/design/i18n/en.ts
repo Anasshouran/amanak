@@ -32,6 +32,8 @@ export const en: Record<string, string> = {
   "nav.billing": "Billing",
   "nav.organization": "Organization",
   "nav.audit_log": "Audit Log",
+  "nav.org_reports": "Reports",
+  "nav.org_settings": "Org Settings",
   "nav.upgrade.title": "Upgrade to Pro",
   "nav.upgrade.subtitle": "Unlock AI, family and unlimited scanning.",
   "nav.upgrade.action": "Upgrade",
