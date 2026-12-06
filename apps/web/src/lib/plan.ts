@@ -24,6 +24,17 @@ export function formatPrice(
   return numeric.toFixed(2)
 }
 
+export function formatSdgPrice(
+  plan: any,
+  period: "monthly" | "yearly",
+): string | null {
+  const sdg = plan?.price_sdg?.[period]
+  if (sdg === null || sdg === undefined || sdg === "") return null
+  const n = Number(sdg)
+  if (!Number.isFinite(n)) return null
+  return n.toLocaleString("en-US")
+}
+
 export type LimitRow = {
   key: keyof PlanLimits
   labelKey: string

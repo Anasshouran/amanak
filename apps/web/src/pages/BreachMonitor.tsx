@@ -45,6 +45,11 @@ export function BreachMonitor() {
   const [checking, setChecking] = useState(false)
   const [summary, setSummary] = useState<CheckSummary | null>(null)
 
+  const [quickEmail, setQuickEmail] = useState("")
+  const [quickLoading, setQuickLoading] = useState(false)
+  const [quickError, setQuickError] = useState<string | null>(null)
+  const [quickResult, setQuickResult] = useState<any | null>(null)
+
   const hitsByEmail = useMemo(() => {
     const map = new Map<number, BreachHit[]>()
     for (const hit of hits.data ?? []) {
@@ -107,6 +112,24 @@ export function BreachMonitor() {
     }
   }
 
+  async function onQuickCheck() {
+    const value = quickEmail.trim()
+    if (!value || quickLoading) return
+    setQuickLoading(true)
+    setQuickError(null)
+    setQuickResult(null)
+    try {
+      const res = await api.checkThreatIntelEmail(value)
+      setQuickResult(res)
+    } catch (err: any) {
+      const code = err?.code || err?.data?.code
+      if (code === "no_providers_configured") setQuickError("خدمة الفحص غير متاحة حالياً، يرجى المحاولة لاحقاً")
+      else setQuickError(errorMessage(err, t("common.error")))
+    } finally {
+      setQuickLoading(false)
+    }
+  }
+
   const disabled = isDisabled(emails.error) || isDisabled(hits.error)
 
   if (disabled) {
@@ -155,6 +178,37 @@ export function BreachMonitor() {
           </span>
         </Card>
       )}
+
+      <Card padded elevated title="Email breach check">
+        <div className="amk-stack" style={{ gap: 12 }}>
+          <Input
+            label="Email"
+            type="email"
+            dir="ltr"
+            value={quickEmail}
+            onChange={(e) => setQuickEmail(e.target.value)}
+            placeholder="name@example.com"
+          />
+          <div className="amk-row">
+            <Button loading={quickLoading} onClick={() => void onQuickCheck()} disabled={!quickEmail.trim()}>
+              Check email
+            </Button>
+          </div>
+          {quickError && <p style={{ color: "var(--c-danger)" }}>{quickError}</p>}
+          {quickResult && (
+            <div className="amk-stack" style={{ gap: 6 }}>
+              <p style={{ color: quickResult.breached ? "var(--c-danger)" : "var(--c-success)", fontWeight: 700 }}>
+                {quickResult.breached ? `Breached (${(quickResult.breaches || []).length})` : "No breaches found"}
+              </p>
+              {(quickResult.breaches || []).slice(0, 10).map((b: any, idx: number) => (
+                <p key={`${b.name || idx}-${idx}`} className="amk-muted">
+                  • {b.name || "Unknown"}{b.domain ? ` (${b.domain})` : ""}{b.exposed_date ? ` — ${b.exposed_date}` : ""}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+      </Card>
 
       <Card padded elevated title={t("breach.add.title")}>
         <form className="amk-stack" onSubmit={(e) => void onAdd(e)} noValidate>

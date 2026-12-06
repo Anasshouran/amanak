@@ -3,6 +3,7 @@
 from django.urls import path
 
 from .views import OrganizationViewSet
+from . import views_awareness
 
 urlpatterns = [
     # Collection: list + create
@@ -74,4 +75,5 @@ urlpatterns = [
         OrganizationViewSet.as_view({"get": "audit"}),
         name="organization-audit",
     ),
+    path("<uuid:org_id>/campaigns/", views_awareness.org_campaigns, name="organization-campaigns"),
 ]

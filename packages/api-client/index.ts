@@ -784,6 +784,14 @@ export class ApiClient {
     return this.request<any>("GET", `/threat-intel/check/?domain=${encodeURIComponent(domain)}`)
   }
 
+  scanThreatIntelUrl(url: string, deep = false) {
+    return this.request<any>("POST", "/threat-intel/scan-url/", { url, deep })
+  }
+
+  checkThreatIntelEmail(email: string) {
+    return this.request<any>("POST", "/threat-intel/check-email/", { email })
+  }
+
   // ── Accounts (v1.2.0) ──
   listAccountsUsers(params: Record<string, string> = {}) {
     const qs = new URLSearchParams(params).toString()
@@ -1000,6 +1008,18 @@ export class ApiClient {
       "GET",
       `/organizations/${orgId}/audit/${qs}`,
     )
+  }
+
+  listOrgCampaigns(orgId: string) {
+    return this.request<any[]>("GET", `/organizations/${orgId}/campaigns/`)
+  }
+
+  createOrgCampaign(orgId: string, body: { name: string; template: string; target_emails: string[] }) {
+    return this.request<any>("POST", `/organizations/${orgId}/campaigns/`, body)
+  }
+
+  simulateOrgCampaign(campaignId: number | string) {
+    return this.request<any>("POST", `/campaigns/${campaignId}/simulate/`)
   }
 
   // ---- generic verbs (P18.3) ---------------------------------------------

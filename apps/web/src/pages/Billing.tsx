@@ -4,7 +4,7 @@ import { useT } from "../design/i18n"
 import { useTheme } from "../design/ThemeProvider"
 import { api } from "../lib/api"
 import { formatDate } from "../lib/format"
-import { formatLimit, usageEntry, USAGE_ROWS, usagePercent } from "../lib/plan"
+import { formatLimit, formatPrice, formatSdgPrice, usageEntry, USAGE_ROWS, usagePercent } from "../lib/plan"
 import { errorMessage, useAsync } from "../lib/useAsync"
 
 function getActiveOrgId(): string | null {
@@ -132,6 +132,30 @@ export function Billing() {
           <p className="amk-muted">
             {t("billing.period")}: {s.period === "yearly" ? t("plans.yearly") : t("plans.monthly")}
           </p>
+          {(() => {
+            const sdg = formatSdgPrice((s as any).plan, (s as any).period)
+            const usd = formatPrice((s as any).plan, (s as any).period)
+            if (!sdg && (!usd || usd === "0")) return null
+            if (sdg) {
+              return (
+                <div style={{ margin: "8px 0" }}>
+                  <div style={{ fontSize: 22, fontWeight: 800 }}>
+                    {sdg} <span style={{ fontSize: 12, fontWeight: 700 }}>SDG</span>
+                  </div>
+                  {usd && usd !== "0" && (
+                    <div className="amk-muted" style={{ fontSize: 13, marginTop: 2 }}>
+                      ≈ ${usd} USD / {s.period === "yearly" ? t("plans.year") : t("plans.month")}
+                    </div>
+                  )}
+                </div>
+              )
+            }
+            return (
+              <p className="amk-muted">
+                ${usd} / {s.period === "yearly" ? t("plans.year") : t("plans.month")}
+              </p>
+            )
+          })()}
           <p className="amk-muted">
             {t("billing.renews", { date: formatDate(s.current_period_end, locale) })}
           </p>
@@ -178,6 +202,10 @@ export function Billing() {
           )}
         </Card>
       </div>
+
+      <Card padded elevated title={t("billing.payments.title")}>
+        <p className="amk-muted" style={{ margin: 0 }}>{t("billing.payments.empty")}</p>
+      </Card>
     </div>
   )
 }

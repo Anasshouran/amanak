@@ -23,6 +23,7 @@ import { Billing } from "./pages/Billing"
 import { Settings } from "./pages/Settings"
 import { NotFound } from "./pages/NotFound"
 import { OrgDashboard } from "./pages/OrgDashboard"
+import { OrgAwareness } from "./pages/OrgAwareness"
 import { Organizations } from "./pages/Organizations"
 import { OrgAudit } from "./pages/OrgAudit"
 import { InvitationsAccept } from "./pages/InvitationsAccept"
@@ -63,6 +64,8 @@ export function App() {
         <Route path="/scanner" element={<Scanner />} />
         <Route path="/ai" element={<AIAssistant />} />
         <Route path="/chat" element={<Chat />} />
+        <Route path="/ai-chat" element={<Chat />} />
+        <Route path="/assistant" element={<Chat />} />
         <Route path="/staff/chat" element={<Chat />} />
         <Route path="/breach" element={<BreachMonitor />} />
         <Route path="/vault" element={<TwoFactor />} />
@@ -179,6 +182,7 @@ export function App() {
         />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/org" element={<OrgDashboard />} />
+        <Route path="/org/awareness" element={<OrgAwareness />} />
         <Route path="/organizations" element={<Organizations />} />
         <Route path="/staff/organizations" element={<Organizations />} />
         <Route path="/org/audit" element={<OrgAudit />} />

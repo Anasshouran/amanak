@@ -21,9 +21,18 @@ import { api } from "../lib/api"
  */
 
 function priceLabel(plan: Plan, period: BillingPeriod): string {
-  const value = period === "yearly" ? plan.price_yearly : plan.price_monthly
-  if (value === null || value === undefined) return "Contact sales"
-  const num = Number(value)
+  const sdg = (plan as any)?.price_sdg?.[period]
+  const usd = period === "yearly" ? plan.price_yearly : plan.price_monthly
+  if (sdg !== null && sdg !== undefined && sdg !== "") {
+    const n = Number(sdg)
+    if (Number.isFinite(n) && n > 0) {
+      const usdNum = Number(usd)
+      const usdRef = Number.isFinite(usdNum) && usdNum > 0 ? ` (≈ $${usdNum.toFixed(2)})` : ""
+      return `${n.toLocaleString("en-US")} SDG / ${period === "yearly" ? "yr" : "mo"}${usdRef}`
+    }
+  }
+  if (usd === null || usd === undefined) return "Contact sales"
+  const num = Number(usd)
   if (num === 0) return plan.price_note || "Free"
   return `$${num.toFixed(2)} list / ${period === "yearly" ? "yr" : "mo"}`
 }

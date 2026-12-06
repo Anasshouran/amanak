@@ -86,15 +86,18 @@ export function OrgDashboard() {
   return (
     <div className="amk-page">
       <div className="amk-card amk-card--padded org-dashboard">
-        <div className="org-dashboard__head">
-          <h1 className="org-dashboard__title">{data?.organization.name ?? t("org.dashboard.title")}</h1>
-          {data && (
-            <p className="org-dashboard__subtitle">
-              {t("org.dashboard.members")}: {data.member_count} ·{" "}
-              {t("org.dashboard.devices")}: {data.device_count} ·{" "}
-              {t("org.dashboard.incidents")}: {data.open_incident_count}
-            </p>
-          )}
+        <div className="org-dashboard__head" style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start", flexWrap: "wrap" }}>
+          <div>
+            <h1 className="org-dashboard__title">{data?.organization.name ?? t("org.dashboard.title")}</h1>
+            {data && (
+              <p className="org-dashboard__subtitle">
+                {t("org.dashboard.members")}: {data.member_count} ·{" "}
+                {t("org.dashboard.devices")}: {data.device_count} ·{" "}
+                {t("org.dashboard.incidents")}: {data.open_incident_count}
+              </p>
+            )}
+          </div>
+          <Link className="amk-btn amk-btn--secondary amk-btn--sm" to="/org/awareness">Awareness / Phishing simulation</Link>
         </div>
 
         {overview.loading && <Skeleton height={80} />}
@@ -104,6 +107,14 @@ export function OrgDashboard() {
 
         {data && !overview.loading && (
           <>
+            <div className="org-dashboard__hero">
+              <ScoreRing score={data.security_score} label={t("org.dashboard.score")} />
+              <div className="org-dashboard__hero-meta">
+                <div className="org-dashboard__hero-name">{t("org.dashboard.score")}</div>
+                <div className="org-dashboard__hero-sub">{t("org.dashboard.title")}</div>
+              </div>
+            </div>
+
             <div className="org-dashboard__kpis">
               <KpiCard label={t("org.dashboard.members")} value={data.member_count} />
               <KpiCard label={t("org.dashboard.devices")} value={data.device_count} />
@@ -112,7 +123,13 @@ export function OrgDashboard() {
             </div>
 
             {canSeeTables && <OrgDevicesTable devices={data.recent_devices ?? []} />}
-            {canSeeTables && <OrgIncidentsTable incidents={data.recent_incidents ?? []} />}
+            {canSeeTables && (
+              <OrgIncidentsTable
+                incidents={data.recent_incidents ?? []}
+                canManage={canManageMembers}
+                onChanged={() => void overview.reload()}
+              />
+            )}
             {canSeeMembers && (
               <OrgMembersPanel
                 orgId={contextId}
@@ -184,6 +201,48 @@ function OrgMembersPanel({
       onChanged={onChanged}
       onInvite={canManage ? onInvite : undefined}
     />
+  )
+}
+
+function ScoreRing({ score, label }: { score: number; label: string }) {
+  const clamped = Math.max(0, Math.min(100, Number(score) || 0))
+  const r = 54
+  const c = 2 * Math.PI * r
+  const offset = c - (clamped / 100) * c
+  const color = clamped >= 80 ? "#22c55e" : clamped >= 60 ? "#60a5fa" : clamped >= 40 ? "#f59e0b" : "#ef4444"
+  return (
+    <div className="org-score-ring" aria-label={`${label}: ${clamped}`}>
+      <svg width="140" height="140" viewBox="0 0 140 140" className="org-score-ring__svg">
+        <defs>
+          <filter id="org-score-glow">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <circle cx="70" cy="70" r={r} stroke="rgba(255,255,255,0.08)" strokeWidth="10" fill="none" />
+        <circle
+          cx="70"
+          cy="70"
+          r={r}
+          stroke={color}
+          strokeWidth="10"
+          fill="none"
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={offset}
+          transform="rotate(-90 70 70)"
+          filter="url(#org-score-glow)"
+          style={{ transition: "stroke-dashoffset 0.6s ease" }}
+        />
+      </svg>
+      <div className="org-score-ring__value" style={{ color }}>
+        <span className="org-score-ring__number">{clamped}</span>
+        <span className="org-score-ring__max">/100</span>
+      </div>
+    </div>
   )
 }
 

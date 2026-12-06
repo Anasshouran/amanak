@@ -123,14 +123,21 @@ YALLAPAY_SUCCESS_URL = os.environ.get("YALLAPAY_SUCCESS_URL", "")
 YALLAPAY_FAILED_URL = os.environ.get("YALLAPAY_FAILED_URL", "")
 YALLAPAY_CURRENCY = os.environ.get("YALLAPAY_CURRENCY", "SDG")
 # JSON object mapping plan_id -> {monthly: <amount>, yearly: <amount>} in YALLAPAY_CURRENCY.
-# Example: {"pro":{"monthly":5000,"yearly":50000},"business":{"monthly":15000,"yearly":150000}}
+# Example: {"pro":{"monthly":5000,"yearly":50000},"family":{"monthly":10000,"yearly":100000},"business":{"monthly":15000,"yearly":150000}}
+_DEFAULT_YALLAPAY_PLAN_AMOUNTS = {
+    "pro": {"monthly": 5000, "yearly": 50000},
+    "family": {"monthly": 10000, "yearly": 100000},
+    "business": {"monthly": 15000, "yearly": 150000},
+}
 _YALLAPAY_PLAN_AMOUNTS_RAW = os.environ.get("YALLAPAY_PLAN_AMOUNTS", "")
 try:
     import json as _json
 
-    YALLAPAY_PLAN_AMOUNTS = _json.loads(_YALLAPAY_PLAN_AMOUNTS_RAW) if _YALLAPAY_PLAN_AMOUNTS_RAW else {}
+    YALLAPAY_PLAN_AMOUNTS = (
+        _json.loads(_YALLAPAY_PLAN_AMOUNTS_RAW) if _YALLAPAY_PLAN_AMOUNTS_RAW else _DEFAULT_YALLAPAY_PLAN_AMOUNTS
+    )
 except Exception:
-    YALLAPAY_PLAN_AMOUNTS = {}
+    YALLAPAY_PLAN_AMOUNTS = _DEFAULT_YALLAPAY_PLAN_AMOUNTS
 
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",") if os.environ.get("DJANGO_ALLOWED_HOSTS") else ["*"]
 
@@ -594,3 +601,9 @@ PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL") or os.environ.get(
 SECURE_BROWSER_XSS_FILTER = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
+
+# Threat Intelligence (external APIs)
+GOOGLE_SAFEBROWSING_API_KEY = os.environ.get("GOOGLE_SAFEBROWSING_API_KEY", "")
+VIRUSTOTAL_API_KEY = os.environ.get("VIRUSTOTAL_API_KEY", "")
+URLSCAN_API_KEY = os.environ.get("URLSCAN_API_KEY", "")
+THREAT_INTEL_TIMEOUT_SECONDS = int(os.environ.get("THREAT_INTEL_TIMEOUT_SECONDS", "8"))

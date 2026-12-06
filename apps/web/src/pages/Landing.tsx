@@ -9,6 +9,7 @@ import {
   IconFamily,
   IconGlobe,
   IconKey,
+  IconMonitor,
   IconMoon,
   IconPasswords,
   IconScanner,
@@ -68,7 +69,7 @@ const FEATURES_LIST = [
 
 export function Landing() {
   const t = useT()
-  const { theme, locale, toggleTheme, toggleLocale } = useTheme()
+  const { themePreference, locale, toggleTheme, toggleLocale } = useTheme()
   const { user, loading } = useAuth()
   const [period, setPeriod] = useState<"monthly" | "yearly">("monthly")
   const plans = useAsync(() => api.getPlans())
@@ -103,7 +104,7 @@ export function Landing() {
 
           <div className="amk-site-nav__actions">
             <button type="button" className="amk-iconbtn" onClick={toggleTheme} aria-label={t("theme.toggle")}>
-              {theme === "dark" ? <IconSun size={18} /> : <IconMoon size={18} />}
+               {themePreference === "dark" ? <IconSun size={18} /> : themePreference === "light" ? <IconMoon size={18} /> : <IconMonitor size={18} />}
             </button>
             <button type="button" className="amk-iconbtn" onClick={toggleLocale} aria-label={t("locale.toggle")}>
               <IconGlobe size={18} />

@@ -54,6 +54,10 @@ export function Scanner() {
   const [explainBusy, setExplainBusy] = useState(false)
   const [explainError, setExplainError] = useState<string | null>(null)
 
+  const [intel, setIntel] = useState<any | null>(null)
+  const [intelLoading, setIntelLoading] = useState(false)
+  const [intelError, setIntelError] = useState<string | null>(null)
+
   const aiEnabled = import.meta.env.VITE_AI_ENABLED === "true"
 
   const history = useAsync<ScanResultRecord[]>(() => api.scanHistory())
@@ -74,10 +78,25 @@ export function Scanner() {
     setBusy(true)
     setError(null)
     setResult(null)
+    setIntel(null)
+    setIntelError(null)
     try {
       const res = kind === "url" ? await api.scanUrl(input) : await api.scanMessage(input)
       setResult(fromResponse(res, input))
       history.reload()
+      if (kind === "url") {
+        setIntelLoading(true)
+        try {
+          const ti = await api.scanThreatIntelUrl(input)
+          setIntel(ti)
+        } catch (err: any) {
+          const code = err?.code || err?.data?.code
+          if (code === "no_providers_configured") setIntelError("خدمة الفحص غير متاحة حالياً، يرجى المحاولة لاحقاً")
+          else setIntelError(errorMessage(err, t("common.error")))
+        } finally {
+          setIntelLoading(false)
+        }
+      }
     } catch (err) {
       setError(errorMessage(err, t("common.error")))
     } finally {
@@ -176,6 +195,26 @@ export function Scanner() {
               explainBusy={explainBusy}
               explainError={explainError}
             />
+          )}
+
+          {(intelLoading || intelError || intel) && kind === "url" && (
+            <Card padded elevated title="Threat Intelligence">
+              {intelLoading && <p className="amk-muted">{t("common.loading")}</p>}
+              {intelError && <p style={{ color: "var(--c-danger)" }}>{intelError}</p>}
+              {intel && !intelLoading && (
+                intel.error === "no_providers_configured"
+                  ? <p className="amk-muted">خدمة الفحص غير متاحة حالياً، يرجى المحاولة لاحقاً</p>
+                  : <div className="amk-stack" style={{ gap: 6 }}>
+                      <p style={{ color: intel.matched ? "var(--c-danger)" : "var(--c-success)", fontWeight: 700 }}>
+                        {intel.matched ? "Potential threat detected" : "No known threat detected"}
+                      </p>
+                      <p className="amk-muted">Risk: {String(intel.risk || "unknown")}</p>
+                      {Array.isArray(intel.sources) && intel.sources.length > 0 && (
+                        <p className="amk-muted">Sources: {intel.sources.map((s: any) => s.provider).join(", ")}</p>
+                      )}
+                    </div>
+              )}
+            </Card>
           )}
         </div>
 

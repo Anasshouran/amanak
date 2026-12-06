@@ -25,5 +25,6 @@ urlpatterns = [
     path("api/v1/notifications/", include("apps.notifications.urls")),
     path("api/v1/staff/", include("apps.staff.urls")),
     path("api/v1/organizations/", include("apps.organizations.urls")),
+    path("api/v1/campaigns/", include("apps.organizations.urls_campaigns")),
     path("api/v1/threat-intel/", include("apps.threat_intel.urls")),
 ]

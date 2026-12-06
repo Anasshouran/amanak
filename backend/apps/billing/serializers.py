@@ -3,6 +3,8 @@ from .models import Plan, Subscription
 
 
 class PlanSerializer(serializers.ModelSerializer):
+    price_sdg = serializers.SerializerMethodField()
+
     class Meta:
         model = Plan
         fields = (
@@ -11,6 +13,7 @@ class PlanSerializer(serializers.ModelSerializer):
             "name_ar",
             "price_monthly",
             "price_yearly",
+            "price_sdg",
             "currency",
             "limits",
             "is_active",
@@ -19,6 +22,21 @@ class PlanSerializer(serializers.ModelSerializer):
             "price_note",
             "is_available",
         )
+
+    def get_price_sdg(self, obj):
+        from django.conf import settings
+        amounts = getattr(settings, "YALLAPAY_PLAN_AMOUNTS", {}) or {}
+        plan_amounts = amounts.get(obj.id) or {}
+        monthly = plan_amounts.get("monthly")
+        yearly = plan_amounts.get("yearly")
+        def _norm(v):
+            if v is None:
+                return None
+            try:
+                return int(v)
+            except (TypeError, ValueError):
+                return None
+        return {"monthly": _norm(monthly), "yearly": _norm(yearly), "currency": "SDG"}
 
 
 class SubscriptionSerializer(serializers.ModelSerializer):

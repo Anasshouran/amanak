@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, useLocation } from "react-router-dom"
 import { useT } from "../i18n"
-import { IconChevron, IconGlobe, IconLogout, IconMoon, IconSearch, IconSun } from "../icons"
+import { IconChevron, IconGlobe, IconLogout, IconMonitor, IconMoon, IconSearch, IconSun } from "../icons"
 import { useTheme } from "../ThemeProvider"
 
 export type HeaderProps = {
@@ -43,7 +43,7 @@ function initialsOf(value: string): string {
 }
 
 export function Header({ user, onSignOut, notifications, context, subtitle }: HeaderProps) {
-  const { theme, locale, toggleTheme, toggleLocale } = useTheme()
+  const { themePreference, locale, toggleTheme, toggleLocale } = useTheme()
   const t = useT()
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -90,9 +90,9 @@ export function Header({ user, onSignOut, notifications, context, subtitle }: He
           className="amk-iconbtn"
           onClick={toggleTheme}
           aria-label={t("theme.toggle")}
-          title={theme === "dark" ? t("theme.light") : t("theme.dark")}
+          title={themePreference === "dark" ? t("theme.light") : themePreference === "light" ? t("theme.system") : t("theme.dark")}
         >
-          {theme === "dark" ? <IconSun /> : <IconMoon />}
+          {themePreference === "dark" ? <IconSun /> : themePreference === "light" ? <IconMoon /> : <IconMonitor />}
         </button>
         <button
           type="button"

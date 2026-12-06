@@ -170,3 +170,66 @@ class OrgAuditLog(models.Model):
             models.Index(fields=["organization", "action"]),
             models.Index(fields=["actor", "-created_at"]),
         ]
+
+
+class PhishingCampaign(models.Model):
+    STATUS = [
+        ("draft", "Draft"),
+        ("simulated", "Simulated"),
+        ("completed", "Completed"),
+    ]
+    TEMPLATE_CHOICES = [
+        ("password_reset", "Password reset"),
+        ("unpaid_invoice", "Unpaid invoice"),
+        ("account_verification", "Account verification"),
+    ]
+    organization = models.ForeignKey(
+        Organization, on_delete=models.CASCADE, related_name="phishing_campaigns"
+    )
+    name = models.CharField(max_length=120)
+    template = models.CharField(max_length=40, choices=TEMPLATE_CHOICES, default="password_reset")
+    status = models.CharField(max_length=16, choices=STATUS, default="draft")
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="phishing_campaigns_created",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=["organization", "created_at"]),
+        ]
+
+    def __str__(self):
+        return f"{self.name} ({self.organization_id})"
+
+
+class PhishingTarget(models.Model):
+    STATUS = [
+        ("pending", "Pending"),
+        ("sent", "Sent"),
+        ("clicked", "Clicked"),
+        ("reported", "Reported"),
+    ]
+    campaign = models.ForeignKey(
+        PhishingCampaign, on_delete=models.CASCADE, related_name="targets"
+    )
+    email = models.EmailField()
+    status = models.CharField(max_length=16, choices=STATUS, default="pending")
+    token = models.CharField(max_length=64, unique=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    clicked_at = models.DateTimeField(null=True, blank=True)
+    reported_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        unique_together = [("campaign", "email")]
+        indexes = [
+            models.Index(fields=["campaign", "status"]),
+            models.Index(fields=["token"]),
+        ]
+
+    def __str__(self):
+        return f"{self.email} ({self.status})"

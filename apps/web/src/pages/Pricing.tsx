@@ -4,7 +4,7 @@ import { Badge, Button, Card, ErrorState, Skeleton } from "../design/components"
 import { IconCheck } from "../design/icons"
 import { useT } from "../design/i18n"
 import { api } from "../lib/api"
-import { formatLimit, formatPrice, LIMIT_ROWS } from "../lib/plan"
+import { formatLimit, formatPrice, formatSdgPrice, LIMIT_ROWS } from "../lib/plan"
 import { errorMessage, useAsync } from "../lib/useAsync"
 
 export function Pricing() {
@@ -21,11 +21,26 @@ export function Pricing() {
     setBusy(id)
     setMsg(null)
     try {
-      await api.changePlan({ plan_id: id, period })
-      setMsg(t("billing.changeSuccess"))
-      sub.reload()
-    } catch (err) {
-      setMsg(errorMessage(err, t("common.error")))
+      if (id === "free") {
+        await api.changePlan({ plan_id: id, period })
+        setMsg(t("billing.changeSuccess"))
+        sub.reload()
+        return
+      }
+      const res = await api.createBillingPayment({ plan_id: id, period })
+      if (res?.payment_url) {
+        window.open(res.payment_url, "_blank", "noopener,noreferrer")
+        setMsg(t("billing.paymentRedirected"))
+      } else {
+        setMsg(t("billing.paymentNoUrl"))
+      }
+    } catch (err: any) {
+      const code = err?.code || err?.data?.code
+      if (code === "payment_disabled" || code === "payment_not_configured" || code === "payment_amount_not_configured") {
+        setMsg(t("billing.paymentUnavailable"))
+      } else {
+        setMsg(errorMessage(err, t("common.error")))
+      }
     } finally {
       setBusy(null)
     }
@@ -84,18 +99,38 @@ export function Pricing() {
                 key={plan.id}
                 padded
                 elevated
+                className={plan.id === "pro" ? "pricing-card pricing-card--featured" : "pricing-card"}
                 title={
                   <span className="amk-row">
                     {plan.name_en}
+                    {plan.id === "pro" && !isCurrent && <Badge variant="info">{t("plans.popular")}</Badge>}
                     {isCurrent && <Badge variant="success">{t("plans.current")}</Badge>}
                   </span>
                 }
               >
                 <div className="amk-price">
-                  ${formatPrice(plan, period)}
-                  <span className="amk-muted">
-                    {period === "yearly" ? t("plans.year") : t("plans.month")}
-                  </span>
+                  {(() => {
+                    const sdg = formatSdgPrice(plan, period)
+                    const usd = formatPrice(plan, period)
+                    if (sdg) {
+                      return (
+                        <>
+                          <span>{sdg} <span style={{ fontSize: "0.55em", fontWeight: 700 }}>SDG</span></span>
+                          <span className="amk-muted" style={{ display: "block", fontSize: 13, marginTop: 4 }}>
+                            ≈ ${usd} {period === "yearly" ? t("plans.year") : t("plans.month")}
+                          </span>
+                        </>
+                      )
+                    }
+                    return (
+                      <>
+                        ${usd}
+                        <span className="amk-muted">
+                          {period === "yearly" ? t("plans.year") : t("plans.month")}
+                        </span>
+                      </>
+                    )
+                  })()}
                 </div>
                 <p className="amk-muted">{t(`plans.tagline.${plan.id}`)}</p>
                 <ul className="amk-feature-list">

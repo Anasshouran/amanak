@@ -119,4 +119,5 @@ export const tokens = {
 
 export type Tokens = typeof tokens
 export type Theme = "light" | "dark"
+export type ThemePreference = "light" | "dark" | "system"
 export type Locale = "ar" | "en"

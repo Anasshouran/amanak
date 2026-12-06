@@ -115,6 +115,16 @@ export function IconMoon(p: IconProps) {
   )
 }
 
+export function IconMonitor(p: IconProps) {
+  return (
+    <svg {...base(p)}>
+      <rect x="2" y="3.5" width="20" height="13" rx="2" />
+      <path d="M8 20h8M12 16.5V20" />
+    </svg>
+  )
+}
+
+
 export function IconGlobe(p: IconProps) {
   return (
     <svg {...base(p)}>

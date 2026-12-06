@@ -82,6 +82,10 @@ export default function Scanner() {
   const [historyError, setHistoryError] = useState<string | null>(null)
   const [expanded, setExpanded] = useState(false)
 
+  const [intel, setIntel] = useState<any | null>(null)
+  const [intelLoading, setIntelLoading] = useState(false)
+  const [intelError, setIntelError] = useState<string | null>(null)
+
   const loadHistory = useCallback(async () => {
     setHistoryLoading(true)
     setHistoryError(null)
@@ -104,10 +108,25 @@ export default function Scanner() {
     setBusy(true)
     setError(null)
     setNotice(null)
+    setIntel(null)
+    setIntelError(null)
     try {
       const res = kind === "url" ? await api.scanUrl(input) : await api.scanMessage(input)
       setResult(fromResponse(kind, input, res))
       void loadHistory()
+      if (kind === "url") {
+        setIntelLoading(true)
+        try {
+          const ti = await api.scanThreatIntelUrl(input)
+          setIntel(ti)
+        } catch (err: any) {
+          const code = err?.code || err?.data?.code
+          if (code === "no_providers_configured") setIntelError(t("threatIntel.unavailable"))
+          else setIntelError(messageOf(err, t("common.error")))
+        } finally {
+          setIntelLoading(false)
+        }
+      }
     } catch (err) {
       setError(messageOf(err, t("common.error")))
     } finally {
@@ -121,6 +140,8 @@ export default function Scanner() {
     setResult(null)
     setError(null)
     setNotice(null)
+    setIntel(null)
+    setIntelError(null)
   }
 
   async function copyReport() {
@@ -199,6 +220,35 @@ export default function Scanner() {
           >
             {notice}
           </Text>
+        ) : null}
+
+        {(intelLoading || intelError || intel) && kind === "url" ? (
+          <View style={{ backgroundColor: tokens.c.elevated, borderRadius: tokens.radius.lg, borderWidth: 1, borderColor: tokens.c.border, padding: tokens.space[4], gap: 8 }}>
+            <Text style={{ color: tokens.c.text, fontWeight: "700", textAlign: isRTL ? "right" : "left" }}>{t("threatIntel.title")}</Text>
+            {intelLoading ? <Text style={{ color: tokens.c.muted }}>{t("common.loading")}</Text> : null}
+            {intelError ? <Text style={{ color: tokens.c.danger }}>{intelError}</Text> : null}
+            {intel && !intelLoading ? (
+              <>
+                {intel.error === "no_providers_configured" ? (
+                  <Text style={{ color: tokens.c.muted }}>{t("threatIntel.unavailable")}</Text>
+                ) : (
+                  <>
+                    <Text style={{ color: intel.matched ? tokens.c.danger : tokens.c.success, fontWeight: "700" }}>
+                      {intel.matched ? t("threatIntel.malicious") : t("threatIntel.safe")}
+                    </Text>
+                    <Text style={{ color: tokens.c.muted }}>
+                      {t("threatIntel.risk")}: {String(intel.risk || "unknown")}
+                    </Text>
+                    {Array.isArray(intel.sources) && intel.sources.length > 0 ? (
+                      <Text style={{ color: tokens.c.muted }}>
+                        {t("threatIntel.sources")}: {intel.sources.map((s: any) => s.provider).join(", ")}
+                      </Text>
+                    ) : null}
+                  </>
+                )}
+              </>
+            ) : null}
+          </View>
         ) : null}
 
         <ScanHistoryMobile

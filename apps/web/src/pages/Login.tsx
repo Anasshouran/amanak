@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { Button, Card, Input } from "../design/components"
-import { IconGlobe, IconMoon, IconSun } from "../design/icons"
+import { IconGlobe, IconMonitor, IconMoon, IconSun } from "../design/icons"
 import { useT } from "../design/i18n"
 import { useTheme } from "../design/ThemeProvider"
 import { useAuth } from "../state/AuthContext"
@@ -10,7 +10,7 @@ export function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const t = useT()
-  const { theme, locale, toggleTheme, toggleLocale } = useTheme()
+  const { themePreference, locale, toggleTheme, toggleLocale } = useTheme()
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -43,8 +43,9 @@ export function Login() {
           className="amk-iconbtn"
           onClick={toggleTheme}
           aria-label={t("theme.toggle")}
+          title={themePreference === "dark" ? t("theme.light") : themePreference === "light" ? t("theme.system") : t("theme.dark")}
         >
-          {theme === "dark" ? <IconSun /> : <IconMoon />}
+          {themePreference === "dark" ? <IconSun /> : themePreference === "light" ? <IconMoon /> : <IconMonitor />}
         </button>
         <button
           type="button"
@@ -58,16 +59,22 @@ export function Login() {
 
       <div className="amk-auth-card">
         <Card padded elevated>
-          <div className="amk-brand-mark" style={{ justifyContent: "center", marginBottom: 12 }}>
+          <div className="amk-brand-mark" style={{ justifyContent: "center", marginBottom: 14 }}>
             <span className="amk-brand-mark__dot" aria-hidden="true" />
-            <span>{t("brand.name")}</span>
+            <span style={{ fontWeight: 800, letterSpacing: "0.02em" }}>{t("brand.name")}</span>
           </div>
-          <h1 style={{ fontSize: 22, textAlign: "center", color: "var(--c-text-strong)" }}>
-            {t("login.title")}
-          </h1>
-          <p className="amk-muted" style={{ textAlign: "center", margin: "4px 0 20px" }}>
-            {t("login.subtitle")}
-          </p>
+          <div style={{ textAlign: "center", marginBottom: 18 }}>
+            <div style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"6px 12px", borderRadius:999, border:"1px solid rgba(96,165,250,0.25)", background:"rgba(59,130,246,0.08)", color:"#93c5fd", fontSize:12, marginBottom:12 }}>
+              <span style={{ width:7, height:7, borderRadius:999, background:"#2ecc71", boxShadow:"0 0 10px rgba(46,204,113,0.8)" }} />
+              AMANAK Security Platform
+            </div>
+            <h1 style={{ fontSize: 28, textAlign: "center", color: "var(--c-text-strong)", margin:0, letterSpacing:"-0.02em" }}>
+              {t("login.title")}
+            </h1>
+            <p className="amk-muted" style={{ textAlign: "center", margin: "8px 0 0" }}>
+              {t("login.subtitle")}
+            </p>
+          </div>
 
           <form className="amk-stack" onSubmit={(e) => void onSubmit(e)} noValidate>
             <Input

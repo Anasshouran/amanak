@@ -173,3 +173,40 @@ class OrgAuditEntrySerializer(serializers.Serializer):
         if not obj.actor_id:
             return None
         return {"id": obj.actor_id, "email": getattr(obj.actor, "email", "")}
+
+from .models import PhishingCampaign, PhishingTarget
+
+
+class PhishingTargetSerializer(serializers.ModelSerializer):
+    track_path = serializers.SerializerMethodField()
+
+    class Meta:
+        model = PhishingTarget
+        fields = ("id", "email", "status", "sent_at", "clicked_at", "reported_at", "token", "track_path")
+
+    def get_track_path(self, obj):
+        return f"/api/v1/campaigns/{obj.campaign_id}/track/{obj.id}/?token={obj.token}"
+
+
+class PhishingCampaignSerializer(serializers.ModelSerializer):
+    stats = serializers.SerializerMethodField()
+    targets = PhishingTargetSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = PhishingCampaign
+        fields = ("id", "name", "template", "status", "created_at", "stats", "targets")
+
+    def get_stats(self, obj):
+        targets = list(obj.targets.all()) if hasattr(obj, "targets") else []
+        total = len(targets)
+        clicked = sum(1 for t in targets if t.status == "clicked" or t.clicked_at)
+        reported = sum(1 for t in targets if t.status == "reported" or t.reported_at)
+        pending = sum(1 for t in targets if t.status in ("pending", "sent") and not t.clicked_at and not t.reported_at)
+        return {
+            "total": total,
+            "clicked": clicked,
+            "reported": reported,
+            "pending": pending,
+            "click_rate": round((clicked / total) * 100) if total else 0,
+            "report_rate": round((reported / total) * 100) if total else 0,
+        }

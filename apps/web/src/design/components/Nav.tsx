@@ -45,6 +45,7 @@ const PERSONAL_LINKS: NavEntry[] = [
   { to: "/vault", key: "nav.2fa", icon: IconKey },
   { to: "/passwords", key: "nav.passwords", icon: IconPasswords },
   { to: "/family", key: "nav.family", icon: IconFamily },
+  { to: "/ai-chat", key: "nav.ai_chat", icon: IconSparkles },
   { to: "/awareness", key: "nav.awareness", icon: IconAwareness },
   { to: "/billing", key: "nav.billing", icon: IconSubscription },
   { to: "/notifications", key: "nav.notifications", icon: IconBell },

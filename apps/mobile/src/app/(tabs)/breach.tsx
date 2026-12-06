@@ -18,6 +18,11 @@ export default function BreachMonitor() {
   const [disabled, setDisabled] = useState(false)
   const [busy, setBusy] = useState(false)
 
+  const [quickEmail, setQuickEmail] = useState("")
+  const [quickLoading, setQuickLoading] = useState(false)
+  const [quickError, setQuickError] = useState<string | null>(null)
+  const [quickResult, setQuickResult] = useState<any | null>(null)
+
   const refresh = useCallback(async () => {
     const [list, allHits] = await Promise.all([api.listMonitoredEmails(), api.listHits()])
     setEmails(list)
@@ -77,6 +82,24 @@ export default function BreachMonitor() {
     }
   }
 
+  async function onQuickCheck() {
+    const value = quickEmail.trim()
+    if (!value || quickLoading) return
+    setQuickLoading(true)
+    setQuickError(null)
+    setQuickResult(null)
+    try {
+      const res = await api.checkThreatIntelEmail(value)
+      setQuickResult(res)
+    } catch (err: any) {
+      const code = err?.code || err?.data?.code
+      if (code === "no_providers_configured") setQuickError("خدمة الفحص غير متاحة حالياً، يرجى المحاولة لاحقاً")
+      else setQuickError(err?.message || "The breach check is unavailable right now.")
+    } finally {
+      setQuickLoading(false)
+    }
+  }
+
   if (disabled) {
     return (
       <View style={styles.container}>
@@ -92,6 +115,37 @@ export default function BreachMonitor() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <Text style={styles.heading}>Email breach check</Text>
+      <Text style={styles.muted}>Check an email against breach intelligence.</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="name@example.com"
+        placeholderTextColor="#64748b"
+        autoCapitalize="none"
+        keyboardType="email-address"
+        value={quickEmail}
+        onChangeText={setQuickEmail}
+      />
+      <Pressable style={[styles.button, quickLoading && styles.buttonDisabled]} onPress={() => void onQuickCheck()}>
+        <Text style={styles.buttonText}>{quickLoading ? "Checking…" : "Check email"}</Text>
+      </Pressable>
+      {quickError ? <Text style={styles.error}>{quickError}</Text> : null}
+      {quickResult ? (
+        <View style={styles.card}>
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text style={quickResult.breached ? styles.breachName : styles.meta}>
+              {quickResult.breached ? `Breached (${(quickResult.breaches || []).length})` : "No breaches found"}
+            </Text>
+            {(quickResult.breaches || []).slice(0, 10).map((b: any, idx: number) => (
+              <Text key={`${b.name || idx}-${idx}`} style={styles.body}>
+                • {b.name || "Unknown"}{b.domain ? ` (${b.domain})` : ""}{b.exposed_date ? ` — ${b.exposed_date}` : ""}
+              </Text>
+            ))}
+          </View>
+        </View>
+      ) : null}
+
+      <Text style={styles.heading}>Monitored emails</Text>
       <Text style={styles.muted}>
         Opt-in only: an email is checked against the breach provider only while monitoring is enabled and after you
         explicitly consent.

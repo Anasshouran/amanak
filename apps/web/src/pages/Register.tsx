@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { Button, Card, Input } from "../design/components"
-import { IconGlobe, IconMoon, IconSun } from "../design/icons"
+import { IconGlobe, IconMonitor, IconMoon, IconSun } from "../design/icons"
 import { useT } from "../design/i18n"
 import { useTheme } from "../design/ThemeProvider"
 import { useAuth } from "../state/AuthContext"
@@ -18,7 +18,7 @@ export function Register() {
   const { register } = useAuth()
   const navigate = useNavigate()
   const t = useT()
-  const { theme, locale, toggleTheme, toggleLocale } = useTheme()
+  const { themePreference, locale, toggleTheme, toggleLocale } = useTheme()
 
   const [username, setUsername] = useState("")
   const [email, setEmail] = useState("")
@@ -51,7 +51,7 @@ export function Register() {
     <div className="amk-auth">
       <div className="amk-auth-toggles">
         <button type="button" className="amk-iconbtn" onClick={toggleTheme} aria-label={t("theme.toggle")}>
-          {theme === "dark" ? <IconSun /> : <IconMoon />}
+           {themePreference === "dark" ? <IconSun /> : themePreference === "light" ? <IconMoon /> : <IconMonitor />}
         </button>
         <button type="button" className="amk-iconbtn" onClick={toggleLocale} aria-label={t("locale.toggle")}>
           <IconGlobe />

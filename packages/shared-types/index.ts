@@ -522,6 +522,7 @@ export type Plan = {
   name_ar: string
   price_monthly: string | number | null
   price_yearly: string | number | null
+  price_sdg?: { monthly: number | null; yearly: number | null; currency: "SDG" } | null
   currency: string
   limits: PlanLimits
   is_active: boolean

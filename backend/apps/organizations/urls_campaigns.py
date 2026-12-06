@@ -1,0 +1,8 @@
+from django.urls import path
+from . import views_awareness
+
+urlpatterns = [
+    path("<int:campaign_id>/simulate/", views_awareness.campaign_simulate, name="campaign-simulate"),
+    path("<int:campaign_id>/track/<int:target_id>/", views_awareness.campaign_track, name="campaign-track"),
+    path("<int:campaign_id>/report/<int:target_id>/", views_awareness.campaign_report, name="campaign-report"),
+]

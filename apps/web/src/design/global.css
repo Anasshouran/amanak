@@ -80,33 +80,33 @@
    available through the theme toggle for users who explicitly prefer it. */
 :root,
 [data-theme="dark"] {
-  --c-bg: #0b1e3a;
-  --c-surface: #102a51;
-  --c-surface-2: #0e2446;
-  --c-elevated: #153261;
-  --c-text: #e6eefc;
+  --c-bg: #0a1128;
+  --c-surface: rgba(16, 30, 58, 0.72);
+  --c-surface-2: rgba(13, 24, 48, 0.78);
+  --c-elevated: rgba(22, 40, 76, 0.88);
+  --c-text: #e7efff;
   --c-text-strong: #ffffff;
-  --c-muted: #a9bdd8;
-  --c-border: rgba(255, 255, 255, 0.1);
-  --c-border-strong: rgba(255, 255, 255, 0.2);
-  --c-brand: #1d4ed8;
-  --c-brand-strong: #1e40af;
-  --c-brand-gradient: linear-gradient(135deg, #1d4ed8, #2f66e8);
+  --c-muted: #a0aec0;
+  --c-border: rgba(255, 255, 255, 0.10);
+  --c-border-strong: rgba(255, 255, 255, 0.20);
+  --c-brand: #3b82f6;
+  --c-brand-strong: #2563eb;
+  --c-brand-gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 45%, #22d3ee 100%);
   --c-brand-contrast: #ffffff;
-  --c-danger: #ff6b6b;
+  --c-danger: #ff4b4b;
   --c-success: #2ecc71;
-  --c-warning: #fbbf24;
-  --c-info: #6ea8ff;
-  --c-sev-low: #6ea8ff;
-  --c-sev-medium: #fbbf24;
+  --c-warning: #ffb020;
+  --c-info: #3b82f6;
+  --c-sev-low: #3b82f6;
+  --c-sev-medium: #ffb020;
   --c-sev-high: #fb923c;
-  --c-sev-critical: #ff6b6b;
-  --c-focus: #6ea8ff;
-  --c-overlay: rgba(3, 12, 28, 0.66);
-  --c-hover: rgba(255, 255, 255, 0.07);
-  --c-sidebar-bg: #0b1e3a;
-  --c-sidebar-text: #bcd0ea;
-  --c-sidebar-active-bg: #1d4ed8;
+  --c-sev-critical: #ff4b4b;
+  --c-focus: #60a5fa;
+  --c-overlay: rgba(3, 10, 24, 0.72);
+  --c-hover: rgba(255, 255, 255, 0.06);
+  --c-sidebar-bg: #0b132b;
+  --c-sidebar-text: #b8c7de;
+  --c-sidebar-active-bg: linear-gradient(135deg, #2563eb, #3b82f6);
   --c-sidebar-active-text: #ffffff;
 }
 
@@ -170,6 +170,18 @@ body {
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "ss01", "cv01";
   transition: background var(--motion-base), color var(--motion-base);
+}
+
+:root body,
+[data-theme="dark"] body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(59, 130, 246, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 90% 0%, rgba(34, 211, 238, 0.10), transparent 55%),
+    linear-gradient(180deg, #0a1128 0%, #0b132b 45%, #09101f 100%);
+}
+
+[data-theme="light"] body {
+  background: var(--c-bg);
 }
 
 html[lang="ar"] body {
