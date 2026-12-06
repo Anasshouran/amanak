@@ -30,18 +30,23 @@ class BillingViewSet(viewsets.GenericViewSet):
     throttle_classes = [BillingReadUserRateThrottle]
 
     def get_permissions(self):
-        if self.action == "plans":
+        if self.action in ("plans", "enterprise_plans"):
             return [AllowAny()]
         return [IsAuthenticated()]
 
     def get_authenticators(self):
-        if getattr(self, "action", None) == "plans":
+        if getattr(self, "action", None) in ("plans", "enterprise_plans"):
             return []
         return super().get_authenticators()
 
     @action(detail=False, methods=["get"], url_path="plans", throttle_classes=[])
     def plans(self, request):
         qs = Plan.objects.filter(is_active=True).order_by("sort_order")
+        return Response(PlanSerializer(qs, many=True).data)
+
+    @action(detail=False, methods=["get"], url_path="enterprise-plans", throttle_classes=[])
+    def enterprise_plans(self, request):
+        qs = Plan.objects.filter(is_active=True, audience__in=["business", "enterprise"]).order_by("sort_order")
         return Response(PlanSerializer(qs, many=True).data)
 
     @action(detail=False, methods=["get"], url_path="org-usage", throttle_classes=[])

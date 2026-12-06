@@ -12,6 +12,10 @@
 - [docs/operations/deployment.ar.md](operations/deployment.ar.md) — دليل النشر
 - [docs/decisions/ADR-0001-monorepo.ar.md](decisions/ADR-0001-monorepo.ar.md) — قرار المستودع الواحد
 
+## وثائق المنتج
+
+- [docs/product/AMANAK_MASTER_PRODUCT_CATALOG_2027.md](product/AMANAK_MASTER_PRODUCT_CATALOG_2027.md) — كتالوج المنتجات والخدمات الرئيسي لعام 2027 (بالإنجليزية، قيد التحقق التقني والتجاري)
+
 ## ملفات تبقى بالإنجليزية (تقنية)
 
 - `.env.example` — نموذج متغيرات البيئة

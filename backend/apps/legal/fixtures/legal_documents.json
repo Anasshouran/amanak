@@ -1,0 +1,114 @@
+[
+  {
+    "model": "legal.legaldocument",
+    "pk": 1,
+    "fields": {
+      "title": "AMANAK Terms of Service",
+      "doc_type": "tos",
+      "language": "en",
+      "content_markdown": "# AMANAK Terms of Service (v1.0)\n\n**Effective date:** 2026-01-01\n\n## 1. Acceptance\nBy using AMANAK, you agree to these Terms. If you use AMANAK on behalf of an organization, you represent that you have authority to bind that organization.\n\n## 2. Service\nAMANAK provides security scanning, breach monitoring, awareness tools, and organizational security dashboards. Features vary by plan.\n\n## 3. Accounts & Security\nYou are responsible for safeguarding credentials and for activity under your account. Notify us promptly of unauthorized access.\n\n## 4. Acceptable Use\nYou may not misuse the service, attempt unauthorized access, disrupt systems, or use AMANAK to violate law.\n\n## 5. Data & Privacy\nUse of the service is also governed by our Data Processing Agreement and privacy practices. Customer data remains owned by the customer.\n\n## 6. Availability & Support\nService availability and support levels depend on the selected plan and any applicable SLA.\n\n## 7. Termination\nEither party may terminate per contract terms. We may suspend access for security or abuse.\n\n## 8. Liability\nTo the maximum extent permitted by law, AMANAK is provided \"as is\" and liability is limited as set out in the Master Service Agreement.\n\n## 9. Changes\nWe may update these Terms with notice. Continued use after the effective date constitutes acceptance.\n\n## 10. Contact\nFor questions, contact support@amanak.app.",
+      "version": "1.0",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "legal.legaldocument",
+    "pk": 2,
+    "fields": {
+      "title": "شروط استخدام AMANAK",
+      "doc_type": "tos",
+      "language": "ar",
+      "content_markdown": "# شروط استخدام AMANAK (الإصدار 1.0)\n\n**تاريخ السريان:** 2026-01-01\n\n## 1. القبول\nباستخدامك منصة AMANAK فإنك توافق على هذه الشروط. وإذا كنت تستخدم المنصة نيابةً عن مؤسسة، فأنت تقر بامتلاكك الصلاحية لإلزام تلك المؤسسة.\n\n## 2. الخدمة\nتوفر AMANAK خدمات فحص الأمان، مراقبة التسريبات، أدوات التوعية، ولوحات تحكم أمنية للمؤسسات. تختلف الميزات حسب الباقة.\n\n## 3. الحسابات والأمان\nأنت مسؤول عن حماية بيانات الدخول وعن أي نشاط يتم عبر حسابك. يجب إبلاغنا فوراً عند الاشتباه بوصول غير مصرح به.\n\n## 4. الاستخدام المقبول\nيُمنع إساءة استخدام الخدمة أو محاولة الوصول غير المصرح به أو تعطيل الأنظمة أو استخدام AMANAK بما يخالف القانون.\n\n## 5. البيانات والخصوصية\nيخضع استخدام الخدمة أيضاً لاتفاقية معالجة البيانات وسياسات الخصوصية. تبقى بيانات العميل مملوكة للعميل.\n\n## 6. التوفر والدعم\nيعتمد مستوى التوفر والدعم على الباقة المختارة وأي اتفاقية مستوى خدمة (SLA) سارية.\n\n## 7. الإنهاء\nيجوز لأي طرف إنهاء الخدمة وفق شروط العقد. ويجوز لنا تعليق الوصول لأسباب أمنية أو عند إساءة الاستخدام.\n\n## 8. المسؤولية\nإلى أقصى حد يسمح به القانون، تُقدَّم AMANAK \"كما هي\" وتكون المسؤولية محدودة وفق ما يرد في اتفاقية الخدمة الرئيسية.\n\n## 9. التعديلات\nقد نقوم بتحديث هذه الشروط مع إشعار. ويُعد استمرار الاستخدام بعد تاريخ السريان قبولاً للتعديلات.\n\n## 10. التواصل\nللاستفسارات: support@amanak.app.",
+      "version": "1.0",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "legal.legaldocument",
+    "pk": 3,
+    "fields": {
+      "title": "AMANAK Data Processing Agreement",
+      "doc_type": "dpa",
+      "language": "en",
+      "content_markdown": "# Data Processing Agreement (DPA) — v1.0\n\n## 1. Roles\nThe Customer is the Data Controller. AMANAK acts as a Data Processor processing personal data only on documented instructions.\n\n## 2. Subject & Purpose\nProcessing is limited to providing and securing the AMANAK service (authentication, scanning, alerts, reporting).\n\n## 3. Data Types\nAccount identifiers (email, name), usage metadata, security events, and organization membership data. AMANAK does not require storage of end-user secrets in plaintext.\n\n## 4. Security Measures\nAMANAK applies encryption in transit, access controls, logging, least privilege, and secure development practices.\n\n## 5. Subprocessors\nAMANAK may use vetted subprocessors (e.g., hosting, email). A list is available upon request.\n\n## 6. Breach Notification\nAMANAK will notify the Customer without undue delay after becoming aware of a personal data breach.\n\n## 7. Data Subject Rights\nAMANAK will assist the Customer in responding to data subject requests as required by applicable law.\n\n## 8. Deletion/Return\nUpon termination, Customer data is deleted or returned according to contract terms and legal retention requirements.\n\n## 9. Audits\nReasonable audit information will be provided subject to confidentiality and security.",
+      "version": "1.0",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "legal.legaldocument",
+    "pk": 4,
+    "fields": {
+      "title": "اتفاقية معالجة البيانات — AMANAK",
+      "doc_type": "dpa",
+      "language": "ar",
+      "content_markdown": "# اتفاقية معالجة البيانات (DPA) — الإصدار 1.0\n\n## 1. الأدوار\nالعميل هو \"المتحكم بالبيانات\". وتعمل AMANAK بصفتها \"معالج بيانات\" وتعالج البيانات الشخصية فقط وفق تعليمات موثقة.\n\n## 2. الغرض والنطاق\nتقتصر المعالجة على تقديم وتأمين خدمة AMANAK (المصادقة، الفحص، التنبيهات، التقارير).\n\n## 3. أنواع البيانات\nمعرّفات الحساب (البريد، الاسم)، بيانات الاستخدام، أحداث الأمان، وبيانات عضوية المؤسسة. لا تتطلب AMANAK تخزين أسرار المستخدمين كنص واضح.\n\n## 4. إجراءات الأمان\nتطبق AMANAK التشفير أثناء النقل، ضوابط الوصول، السجلات، مبدأ أقل الصلاحيات، وممارسات تطوير آمنة.\n\n## 5. المعالجون الفرعيون\nقد تستخدم AMANAK معالجين فرعيين موثوقين (مثل الاستضافة والبريد). تتوفر القائمة عند الطلب.\n\n## 6. الإبلاغ عن الخروقات\nتُبلغ AMANAK العميل دون تأخير غير مبرر عند العلم بوقوع خرق للبيانات الشخصية.\n\n## 7. حقوق أصحاب البيانات\nتساعد AMANAK العميل في الاستجابة لطلبات أصحاب البيانات وفق الأنظمة المعمول بها.\n\n## 8. الحذف/الإرجاع\nعند إنهاء الخدمة يتم حذف بيانات العميل أو إرجاعها وفق شروط العقد ومتطلبات الاحتفاظ النظامية.\n\n## 9. التدقيق\nتُقدَّم معلومات تدقيق معقولة مع مراعاة السرية والأمن.",
+      "version": "1.0",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "legal.legaldocument",
+    "pk": 5,
+    "fields": {
+      "title": "AMANAK Service Level Agreement",
+      "doc_type": "sla",
+      "language": "en",
+      "content_markdown": "# Service Level Agreement (SLA) — v1.0\n\n## 1. Availability Target\nAMANAK targets **99.9% monthly uptime** for the production platform (excluding scheduled maintenance).\n\n## 2. Scheduled Maintenance\nWe will provide advance notice for planned maintenance windows when possible.\n\n## 3. Support\n- Business: email support, business-hours response target.\n- Enterprise: priority support and dedicated account manager (per contract).\n\n## 4. Incident Response\nSecurity incidents are triaged by severity. Critical incidents receive immediate response.\n\n## 5. Service Credits\nService credits (if any) are defined in the applicable Order Form / MSA.\n\n## 6. Exclusions\nSLA excludes force majeure, customer-side issues, third-party outages outside AMANAK control, and beta features.",
+      "version": "1.0",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "legal.legaldocument",
+    "pk": 6,
+    "fields": {
+      "title": "اتفاقية مستوى الخدمة — AMANAK",
+      "doc_type": "sla",
+      "language": "ar",
+      "content_markdown": "# اتفاقية مستوى الخدمة (SLA) — الإصدار 1.0\n\n## 1. هدف التوفر\nتستهدف AMANAK توفر الخدمة بنسبة **99.9% شهرياً** في بيئة الإنتاج (باستثناء الصيانة المجدولة).\n\n## 2. الصيانة المجدولة\nسنقوم بالإشعار المسبق بنوافذ الصيانة المخططة عندما يكون ذلك ممكناً.\n\n## 3. الدعم\n- Business: دعم عبر البريد الإلكتروني ضمن ساعات العمل.\n- Enterprise: دعم أولوية ومدير حساب مخصص (حسب العقد).\n\n## 4. الاستجابة للحوادث\nتُعالَج الحوادث الأمنية حسب مستوى الخطورة. الحوادث الحرجة تحصل على استجابة فورية.\n\n## 5. التعويضات\nأي أرصدة خدمة (إن وجدت) تُحدد في نموذج الطلب/اتفاقية الخدمة الرئيسية.\n\n## 6. الاستثناءات\nلا يشمل SLA حالات القوة القاهرة، أو مشاكل جانب العميل، أو انقطاع أطراف ثالثة خارج سيطرة AMANAK، أو الميزات التجريبية.",
+      "version": "1.0",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "legal.legaldocument",
+    "pk": 7,
+    "fields": {
+      "title": "AMANAK Master Service Agreement",
+      "doc_type": "msa",
+      "language": "en",
+      "content_markdown": "# Master Service Agreement (MSA) — v1.0\n\n## 1. Parties & Scope\nThis MSA governs the provision of AMANAK services to the Customer as described in Order Forms.\n\n## 2. Orders & Term\nServices, pricing, seats, and term are defined in the applicable Order Form.\n\n## 3. Fees & Payment\nFees are as agreed in the Order Form. Taxes may apply.\n\n## 4. Confidentiality\nEach party will protect confidential information and use it only for contract purposes.\n\n## 5. Intellectual Property\nAMANAK retains IP in the platform. Customer retains IP in its data.\n\n## 6. Warranties & Disclaimers\nEach party warrants authority to enter this agreement. Except as stated, services are provided \"as is\".\n\n## 7. Limitation of Liability\nLiability is limited to the fees paid in the 12 months preceding the claim, except for excluded matters required by law.\n\n## 8. Compliance\nBoth parties will comply with applicable laws, including data protection laws.\n\n## 9. Governing Terms\nGoverning law and venue are specified in the Order Form.\n\n## 10. Entire Agreement\nThis MSA, DPA, SLA, and Order Forms form the entire agreement.",
+      "version": "1.0",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "legal.legaldocument",
+    "pk": 8,
+    "fields": {
+      "title": "اتفاقية الخدمة الرئيسية — AMANAK",
+      "doc_type": "msa",
+      "language": "ar",
+      "content_markdown": "# اتفاقية الخدمة الرئيسية (MSA) — الإصدار 1.0\n\n## 1. الأطراف والنطاق\nتحكم هذه الاتفاقية تقديم خدمات AMANAK للعميل وفق ما هو موضح في نماذج الطلب.\n\n## 2. الطلبات والمدة\nتُحدد الخدمات والأسعار وعدد المقاعد والمدة في نموذج الطلب المعتمد.\n\n## 3. الرسوم والدفع\nالرسوم وفق ما تم الاتفاق عليه في نموذج الطلب. قد تُطبَّق الضرائب.\n\n## 4. السرية\nيلتزم كل طرف بحماية المعلومات السرية وعدم استخدامها إلا لأغراض العقد.\n\n## 5. الملكية الفكرية\nتحتفظ AMANAK بحقوق الملكية الفكرية للمنصة. ويحتفظ العميل بحقوق ملكية بياناته.\n\n## 6. الضمانات وإخلاء المسؤولية\nيضمن كل طرف أهليته لإبرام الاتفاقية. وبخلاف ما ذُكر، تُقدَّم الخدمات \"كما هي\".\n\n## 7. تحديد المسؤولية\nتقتصر المسؤولية على الرسوم المدفوعة خلال 12 شهراً السابقة للمطالبة، باستثناء ما يوجبه القانون.\n\n## 8. الامتثال\nيلتزم الطرفان بالأنظمة المعمول بها بما في ذلك أنظمة حماية البيانات.\n\n## 9. القانون الواجب التطبيق\nيُحدد القانون الواجب التطبيق والاختصاص في نموذج الطلب.\n\n## 10. كامل الاتفاق\nتشكل هذه الاتفاقية مع DPA وSLA ونماذج الطلب كامل الاتفاق بين الطرفين.",
+      "version": "1.0",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  }
+]

@@ -19,6 +19,9 @@ class PlanSerializer(serializers.ModelSerializer):
             "is_active",
             "audience",
             "seats_included",
+            "max_seats",
+            "features",
+            "is_custom_pricing",
             "price_note",
             "is_available",
         )

@@ -27,6 +27,10 @@ class Plan(models.Model):
     seats_included = models.PositiveSmallIntegerField(null=True, blank=True)
     price_note = models.CharField(max_length=200, blank=True)
     is_available = models.BooleanField(default=True)
+    # B2B commercial fields
+    max_seats = models.PositiveIntegerField(null=True, blank=True)
+    features = models.JSONField(default=list, blank=True)
+    is_custom_pricing = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["sort_order", "id"]

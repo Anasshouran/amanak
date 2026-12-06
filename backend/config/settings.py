@@ -173,6 +173,8 @@ INSTALLED_APPS = [
     "apps.staff",
     "apps.organizations",
     "apps.threat_intel",
+    "apps.legal",
+    "apps.reports",
 ]
 
 MIDDLEWARE = [

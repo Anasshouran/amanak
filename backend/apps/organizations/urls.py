@@ -76,4 +76,9 @@ urlpatterns = [
         name="organization-audit",
     ),
     path("<uuid:org_id>/campaigns/", views_awareness.org_campaigns, name="organization-campaigns"),
+
+    # Reports (B2B)
+    path("<uuid:org_id>/reports/", __import__("apps.reports.views", fromlist=["ReportListCreateView"]).ReportListCreateView.as_view(), name="organization-reports"),
+    path("<uuid:org_id>/reports/generate/", __import__("apps.reports.views", fromlist=["ReportListCreateView"]).ReportListCreateView.as_view(), name="organization-reports-generate"),
+    path("<uuid:org_id>/reports/<int:report_id>/download/", __import__("apps.reports.views", fromlist=["ReportDownloadView"]).ReportDownloadView.as_view(), name="organization-report-download"),
 ]
