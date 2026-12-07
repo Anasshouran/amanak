@@ -12,11 +12,23 @@ ROLE_PERMISSIONS = {
         "manage_billing",
         "view_audit",
         "manage_policies",
+        "view_org_reports",
+        "generate_org_reports",
+        "view_self_portal",
+        "report_phishing",
     },
-    "admin": {"manage_members", "view_audit", "manage_policies"},
-    "analyst": {"view_audit"},
-    "employee": set(),
-    "auditor": {"view_audit"},
+    "admin": {
+        "manage_members",
+        "view_audit",
+        "manage_policies",
+        "view_org_reports",
+        "generate_org_reports",
+        "view_self_portal",
+        "report_phishing",
+    },
+    "analyst": {"view_audit", "view_self_portal", "report_phishing"},
+    "employee": {"view_self_portal", "report_phishing"},
+    "auditor": {"view_audit", "view_self_portal"},
 }
 
 

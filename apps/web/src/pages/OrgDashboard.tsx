@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link, Navigate } from "react-router-dom"
 import { useState } from "react"
 import type {
   OrganizationOverview,
@@ -73,6 +73,10 @@ export function OrgDashboard() {
   // The caller's role in the active org. Absent in most unit-test mocks, so
   // default to the least-privileged role.
   const role = (organizations ?? []).find((org) => org.id === contextId)?.role
+  const isAdminView = role === "owner" || role === "admin" || role === "auditor"
+  if (role && !isAdminView) {
+    return <Navigate to="/org/employee-dashboard?denied=1" replace />
+  }
 
   const canSeeMembers = role === "owner" || role === "admin" || role === "auditor"
   const canSeeActivity = role === "owner" || role === "admin" || role === "analyst" || role === "auditor"

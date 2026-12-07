@@ -40,6 +40,10 @@ export function OrgReports() {
 
   const role = (organizations ?? []).find((org) => org.id === contextId)?.role
   const canManage = role === "owner" || role === "admin"
+  const isAdminView = role === "owner" || role === "admin"
+  if (contextId && role && !isAdminView) {
+    return <Navigate to="/org/employee-dashboard?denied=1" replace />
+  }
 
   const reports = useAsync<{count:number; results:ReportRow[]}>(() =>
     contextId ? api.listOrgReports(contextId) : Promise.resolve({count:0, results:[]}),

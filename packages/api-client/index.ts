@@ -84,6 +84,12 @@ import type {
   OrgAuditResponse,
   OrgMemberRow,
   MyInvitation,
+  EmployeeProfile,
+  EmployeeTrainingListResponse,
+  EmployeeTrainingCourse,
+  EmployeeCampaignsResponse,
+  EmployeePhishingReportPayload,
+  EmployeePhishingReportResponse,
   AISettings,
   APIKeyStatus,
   AITestResult,
@@ -1039,6 +1045,31 @@ export class ApiClient {
 
   simulateOrgCampaign(campaignId: number | string) {
     return this.request<any>("POST", `/campaigns/${campaignId}/simulate/`)
+  }
+
+  // ---- employee portal (Phase 1 backend) ----
+  getEmployeeProfile(orgId: string) {
+    return this.request<EmployeeProfile>("GET", `/organizations/${orgId}/me/profile/`)
+  }
+
+  getEmployeeTraining(orgId: string) {
+    return this.request<EmployeeTrainingListResponse>("GET", `/organizations/${orgId}/me/training/`)
+  }
+
+  startEmployeeTraining(orgId: string, courseId: number | string) {
+    return this.request<EmployeeTrainingCourse>("POST", `/organizations/${orgId}/me/training/${courseId}/start/`)
+  }
+
+  completeEmployeeTraining(orgId: string, courseId: number | string) {
+    return this.request<EmployeeTrainingCourse>("POST", `/organizations/${orgId}/me/training/${courseId}/complete/`, { acknowledgement: true })
+  }
+
+  getEmployeeCampaigns(orgId: string) {
+    return this.request<EmployeeCampaignsResponse>("GET", `/organizations/${orgId}/me/campaigns/`)
+  }
+
+  reportEmployeePhishing(orgId: string, payload: EmployeePhishingReportPayload) {
+    return this.request<EmployeePhishingReportResponse>("POST", `/organizations/${orgId}/me/report-phishing/`, payload)
   }
 
   // ---- generic verbs (P18.3) ---------------------------------------------

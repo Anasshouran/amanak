@@ -858,3 +858,93 @@ export interface AITestResult {
   error?: string;
   duration_ms: number;
 }
+
+// Employee Portal (Phase 1 backend / Phase 2 web / Phase 3 mobile)
+export type EmployeeTrainingProgress = {
+  status: "not_started" | "in_progress" | "completed"
+  progress_percentage: number
+  started_at: string | null
+  completed_at: string | null
+  updated_at: string | null
+}
+
+export type EmployeeTrainingCourse = {
+  id: number
+  title: string
+  description: string
+  estimated_duration: number
+  status: string
+  progress: EmployeeTrainingProgress
+}
+
+export type EmployeeTrainingListResponse = {
+  count: number
+  results: EmployeeTrainingCourse[]
+}
+
+export type EmployeeCampaign = {
+  campaign_id: number
+  campaign_name: string
+  template: string
+  campaign_status?: string
+  my_status: string
+  sent_at: string | null
+  opened_at: string | null
+  clicked_at: string | null
+  reported_at: string | null
+  created_at?: string
+}
+
+export type EmployeeCampaignsResponse = {
+  count: number
+  results: EmployeeCampaign[]
+}
+
+export type EmployeeAwarenessScore = {
+  score: number
+  scoring_version: string
+  breakdown: Record<string, unknown>
+  latest_snapshot: {
+    score: number
+    scoring_version: string
+    calculated_at: string
+  } | null
+}
+
+export type EmployeeProfile = {
+  employee: { id: number; email: string; name: string }
+  organization: { id: string; name: string; slug: string }
+  membership: { role: string; is_owner: boolean }
+  awareness_score: EmployeeAwarenessScore
+  training: {
+    total_courses: number
+    completed_courses: number
+    in_progress_courses: number
+    pending_courses: number
+  }
+  awareness_progress: {
+    total_attempts: number
+    correct_attempts: number
+    streak_current: number
+    streak_best: number
+    badges: string[]
+  }
+  recent_awareness_activity: Array<Record<string, unknown>>
+  recent_campaigns: EmployeeCampaign[]
+  recent_phishing_reports: Array<Record<string, unknown>>
+}
+
+export type EmployeePhishingReportPayload = {
+  subject?: string
+  suspicious_url?: string
+  description?: string
+}
+
+export type EmployeePhishingReportResponse = {
+  id: number
+  status: string
+  reported_at: string
+  subject: string
+  suspicious_url: string
+  has_attachment: boolean
+}

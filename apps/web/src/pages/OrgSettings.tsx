@@ -26,7 +26,7 @@ const DOC_LABELS: Record<string, string> = {
 
 export function OrgSettings() {
   const t = useT()
-  const { contextId } = useContext_()
+  const { contextId, organizations } = useContext_()
   const [viewDoc, setViewDoc] = useState<LegalDoc | null>(null)
   const [busyId, setBusyId] = useState<number | null>(null)
   const [accepted, setAccepted] = useState<Record<number, boolean>>({})
@@ -50,6 +50,11 @@ export function OrgSettings() {
   }
 
   if (!contextId) return <Navigate to="/organizations" replace />
+  const role = (organizations ?? []).find((org) => org.id === contextId)?.role
+  const isAdminView = role === "owner" || role === "admin"
+  if (role && !isAdminView) {
+    return <Navigate to="/org/employee-dashboard?denied=1" replace />
+  }
 
   const list = docs.data ?? []
 

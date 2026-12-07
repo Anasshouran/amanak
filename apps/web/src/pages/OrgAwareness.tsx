@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, Navigate } from "react-router-dom"
 import { useAsync } from "../lib/useAsync"
 import { useT } from "../design/i18n"
 import { api } from "../lib/api"
@@ -67,6 +67,10 @@ export function OrgAwareness() {
   const { contextId, organizations } = useContext_()
   const role = (organizations ?? []).find((o) => o.id === contextId)?.role
   const canManage = role === "owner" || role === "admin"
+  const isAdminView = role === "owner" || role === "admin"
+  if (contextId && role && !isAdminView) {
+    return <Navigate to="/org/employee-dashboard?denied=1" replace />
+  }
 
   const campaigns = useAsync<Campaign[]>(
     () => (contextId ? api.listOrgCampaigns(contextId) : Promise.resolve([] as Campaign[])),

@@ -197,6 +197,7 @@ class PhishingCampaign(models.Model):
         related_name="phishing_campaigns_created",
     )
     created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         indexes = [
@@ -211,7 +212,8 @@ class PhishingTarget(models.Model):
     STATUS = [
         ("pending", "Pending"),
         ("sent", "Sent"),
-        ("clicked", "Clicked"),
+        ("opened", "Opened"),  # link opened/prefetched (may be automated scanner)
+        ("clicked", "Clicked"),  # confirmed human interaction
         ("reported", "Reported"),
     ]
     campaign = models.ForeignKey(
@@ -219,10 +221,16 @@ class PhishingTarget(models.Model):
     )
     email = models.EmailField()
     status = models.CharField(max_length=16, choices=STATUS, default="pending")
+    # Legacy plaintext token kept for backward compatibility with existing rows/tests.
+    # New rows also set token_hash; lookup accepts hash match first, then legacy token.
     token = models.CharField(max_length=64, unique=True)
+    token_hash = models.CharField(max_length=64, blank=True, default="", db_index=True)
     sent_at = models.DateTimeField(null=True, blank=True)
+    opened_at = models.DateTimeField(null=True, blank=True)
     clicked_at = models.DateTimeField(null=True, blank=True)
+    click_confirmed_at = models.DateTimeField(null=True, blank=True)
     reported_at = models.DateTimeField(null=True, blank=True)
+    interaction_meta = models.JSONField(default=dict, blank=True)
 
     class Meta:
         unique_together = [("campaign", "email")]

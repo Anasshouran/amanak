@@ -26,6 +26,7 @@ import { OrgDashboard } from "./pages/OrgDashboard"
 import { OrgReports } from "./pages/OrgReports"
 import { OrgSettings } from "./pages/OrgSettings"
 import { OrgAwareness } from "./pages/OrgAwareness"
+import { OrgEmployeeDashboard } from "./pages/OrgEmployeeDashboard"
 import { Organizations } from "./pages/Organizations"
 import { OrgAudit } from "./pages/OrgAudit"
 import { InvitationsAccept } from "./pages/InvitationsAccept"
@@ -184,6 +185,7 @@ export function App() {
         />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/org" element={<OrgDashboard />} />
+        <Route path="/org/employee-dashboard" element={<OrgEmployeeDashboard />} />
         <Route path="/org/reports" element={<OrgReports />} />
         <Route path="/org/settings" element={<OrgSettings />} />
         <Route path="/org/awareness" element={<OrgAwareness />} />

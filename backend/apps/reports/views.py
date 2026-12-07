@@ -7,26 +7,31 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.organizations.audit import log_org_action
 from apps.organizations.models import Membership, Organization
+from apps.organizations.permissions import has_permission
 from .models import Report
 from .services import generate_report
 
 
 def _get_org_for_user(org_id, user):
     org = get_object_or_404(Organization, pk=org_id, is_active=True)
-    if not Membership.objects.filter(organization=org, user=user).exists():
+    membership = Membership.objects.filter(organization=org, user=user).first()
+    if not membership:
         # 404 to avoid leaking existence
-        return None, Response({"code": "not_found", "message": "No such organization."}, status=status.HTTP_404_NOT_FOUND)
-    return org, None
+        return None, None, Response({"code": "not_found", "message": "No such organization."}, status=status.HTTP_404_NOT_FOUND)
+    return org, membership, None
 
 
 class ReportListCreateView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request, org_id):
-        org, err = _get_org_for_user(org_id, request.user)
+        org, membership, err = _get_org_for_user(org_id, request.user)
         if err:
             return err
+        if not has_permission(membership, "view_org_reports"):
+            return Response({"code": "forbidden", "message": "You lack permission for this action."}, status=status.HTTP_403_FORBIDDEN)
         qs = Report.objects.filter(organization=org).order_by("-generated_at")
         data = [{
             "id": r.id,
@@ -41,13 +46,11 @@ class ReportListCreateView(APIView):
         return Response({"count": qs.count(), "results": data})
 
     def post(self, request, org_id):
-        org, err = _get_org_for_user(org_id, request.user)
+        org, membership, err = _get_org_for_user(org_id, request.user)
         if err:
             return err
-        # only owner/admin can generate? keep simple: any member can for now, or check manage_members
-        membership = Membership.objects.filter(organization=org, user=request.user).first()
-        if not membership or not getattr(membership, "can_manage_members", False):
-            return Response({"code": "forbidden", "message": "Only org admins can generate reports."}, status=status.HTTP_403_FORBIDDEN)
+        if not has_permission(membership, "generate_org_reports"):
+            return Response({"code": "forbidden", "message": "Only authorized org admins can generate reports."}, status=status.HTTP_403_FORBIDDEN)
 
         report_type = (request.data.get("type") or request.data.get("report_type") or "").strip()
         if report_type not in {c[0] for c in Report.TYPES}:
@@ -62,6 +65,15 @@ class ReportListCreateView(APIView):
         except Exception as e:
             return Response({"code": "report_generation_failed", "message": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
+        log_org_action(
+            organization=org,
+            action="report.generated",
+            actor=request.user,
+            target_type="Report",
+            target_id=str(report.pk),
+            metadata={"report_type": report.report_type},
+            request=request,
+        )
         return Response({
             "id": report.id,
             "report_type": report.report_type,
@@ -77,10 +89,21 @@ class ReportDownloadView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request, org_id, report_id):
-        org, err = _get_org_for_user(org_id, request.user)
+        org, membership, err = _get_org_for_user(org_id, request.user)
         if err:
             return err
+        if not has_permission(membership, "view_org_reports"):
+            return Response({"code": "forbidden", "message": "You lack permission for this action."}, status=status.HTTP_403_FORBIDDEN)
         report = get_object_or_404(Report, pk=report_id, organization=org)
         if not report.file_path or not os.path.exists(report.file_path):
             return Response({"code": "not_found", "message": "Report file not found."}, status=status.HTTP_404_NOT_FOUND)
+        log_org_action(
+            organization=org,
+            action="report.downloaded",
+            actor=request.user,
+            target_type="Report",
+            target_id=str(report.pk),
+            metadata={"report_type": report.report_type},
+            request=request,
+        )
         return FileResponse(open(report.file_path, "rb"), as_attachment=True, filename=os.path.basename(report.file_path))

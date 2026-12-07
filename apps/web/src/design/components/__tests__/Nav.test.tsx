@@ -67,7 +67,7 @@ describe("Nav — staff section", () => {
   it("hides the staff section for non-staff users", () => {
     const { container } = renderNav({ staff: false, roles: [] })
 
-    expect(container.querySelector(".amk-navsection")).toBeNull()
+    expect(container.querySelector(".amk-navsection__toggle")).toBeNull()
     expect(container.querySelector('a[href="/staff"]')).toBeNull()
   })
 
@@ -181,7 +181,9 @@ describe("Nav — sidebar (P17.1)", () => {
 
   it("does not use the staff-section class for the personal group", () => {
     const { container } = renderNav({ staff: false, roles: [] })
-    expect(container.querySelector(".amk-navgroup .amk-navsection")).toBeNull()
+    // Personal links may be labeled by a non-collapsible section, but must not be inside a collapsible staff section.
+    expect(container.querySelector(".amk-navgroup .amk-navsection__toggle")).toBeNull()
+    expect(container.querySelector('a[href="/dashboard"]')).toBeTruthy()
   })
 
   it("marks the active personal route and exposes a tooltip title", () => {

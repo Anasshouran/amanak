@@ -343,20 +343,29 @@ export function Nav({
       <div className="amk-sidebar__nav">
         <div className="amk-navgroup">
           {inOrgContext && (
-            <NavItem to="/org" labelKey="nav.organization" icon={IconUsers} />
+            <div className="amk-navsection">
+              <p className="amk-navsection__title">{t("nav.organization")}</p>
+              {(orgRole === "owner" || orgRole === "admin" || orgRole === "auditor") && (
+                <NavItem to="/org" labelKey="nav.organization" icon={IconUsers} />
+              )}
+              <NavItem to="/org/employee-dashboard" labelKey="nav.employee_portal" icon={IconAwareness} />
+              {(orgRole === "owner" || orgRole === "admin") && (
+                <NavItem to="/org/reports" labelKey="nav.org_reports" icon={IconAudit} />
+              )}
+              {(orgRole === "owner" || orgRole === "admin") && (
+                <NavItem to="/org/settings" labelKey="nav.org_settings" icon={IconSettings} />
+              )}
+              {(orgRole === "owner" || orgRole === "admin" || orgRole === "analyst" || orgRole === "auditor") && (
+                <NavItem to="/org/audit" labelKey="nav.audit_log" icon={IconAudit} />
+              )}
+            </div>
           )}
-          {inOrgContext && (orgRole === "owner" || orgRole === "admin" || orgRole === "auditor") && (
-            <NavItem to="/org/reports" labelKey="nav.org_reports" icon={IconAudit} />
-          )}
-          {inOrgContext && (orgRole === "owner" || orgRole === "admin" || orgRole === "auditor") && (
-            <NavItem to="/org/settings" labelKey="nav.org_settings" icon={IconSettings} />
-          )}
-          {inOrgContext && (orgRole === "owner" || orgRole === "admin" || orgRole === "auditor") && (
-            <NavItem to="/org/audit" labelKey="nav.audit_log" icon={IconAudit} />
-          )}
-          {PERSONAL_LINKS.map(({ to, key, icon, end }) => (
-            <NavItem key={to} to={to} labelKey={key} icon={icon} end={end} />
-          ))}
+          <div className="amk-navsection">
+            <p className="amk-navsection__title">{t("nav.personal")}</p>
+            {PERSONAL_LINKS.map(({ to, key, icon, end }) => (
+              <NavItem key={to} to={to} labelKey={key} icon={icon} end={end} />
+            ))}
+          </div>
         </div>
         {staff && (
           <NavSection

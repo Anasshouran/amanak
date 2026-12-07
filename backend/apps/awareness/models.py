@@ -46,3 +46,131 @@ class AwarenessProgress(models.Model):
 
     def __str__(self):
         return f"Progress({self.user_id}): {self.correct_attempts}/{self.total_attempts}"
+
+class TrainingCourse(models.Model):
+    """Org-optional training course (global or org-specific)."""
+
+    STATUS = [("draft", "Draft"), ("published", "Published"), ("archived", "Archived")]
+
+    organization = models.ForeignKey(
+        "organizations.Organization",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="training_courses",
+    )
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    content = models.TextField(blank=True)
+    estimated_duration = models.PositiveIntegerField(default=5, help_text="Minutes")
+    status = models.CharField(max_length=16, choices=STATUS, default="published")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["id"]
+        indexes = [models.Index(fields=["organization", "status"])]
+
+    def __str__(self):
+        return self.title
+
+
+class TrainingProgress(models.Model):
+    STATUS = [
+        ("not_started", "Not started"),
+        ("in_progress", "In progress"),
+        ("completed", "Completed"),
+    ]
+
+    employee = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="training_progress",
+    )
+    organization = models.ForeignKey(
+        "organizations.Organization",
+        on_delete=models.CASCADE,
+        related_name="training_progress",
+    )
+    course = models.ForeignKey(
+        TrainingCourse,
+        on_delete=models.CASCADE,
+        related_name="progress_records",
+    )
+    status = models.CharField(max_length=16, choices=STATUS, default="not_started")
+    progress_percentage = models.PositiveSmallIntegerField(default=0)
+    started_at = models.DateTimeField(null=True, blank=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = [("employee", "organization", "course")]
+        indexes = [
+            models.Index(fields=["organization", "employee"]),
+            models.Index(fields=["employee", "status"]),
+        ]
+
+    def __str__(self):
+        return f"{self.employee_id}:{self.course_id}:{self.status}"
+
+
+class EmployeePhishingReport(models.Model):
+    STATUS = [
+        ("open", "Open"),
+        ("reviewing", "Reviewing"),
+        ("resolved", "Resolved"),
+        ("dismissed", "Dismissed"),
+    ]
+
+    organization = models.ForeignKey(
+        "organizations.Organization",
+        on_delete=models.CASCADE,
+        related_name="phishing_reports",
+    )
+    employee = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="phishing_reports",
+    )
+    subject = models.CharField(max_length=255, blank=True)
+    suspicious_url = models.URLField(max_length=2048, blank=True)
+    description = models.TextField(blank=True)
+    status = models.CharField(max_length=16, choices=STATUS, default="open")
+    reported_at = models.DateTimeField(auto_now_add=True)
+    resolved_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-reported_at"]
+        indexes = [
+            models.Index(fields=["organization", "-reported_at"]),
+            models.Index(fields=["employee", "-reported_at"]),
+        ]
+
+    def __str__(self):
+        return f"phish-report:{self.organization_id}:{self.employee_id}"
+
+
+class AwarenessScoreSnapshot(models.Model):
+    organization = models.ForeignKey(
+        "organizations.Organization",
+        on_delete=models.CASCADE,
+        related_name="awareness_score_snapshots",
+    )
+    employee = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="awareness_score_snapshots",
+    )
+    score = models.PositiveSmallIntegerField(default=0)
+    scoring_version = models.CharField(max_length=16, default="v1")
+    scoring_breakdown = models.JSONField(default=dict, blank=True)
+    calculated_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-calculated_at"]
+        indexes = [
+            models.Index(fields=["organization", "employee", "-calculated_at"]),
+        ]
+
+    def __str__(self):
+        return f"score:{self.employee_id}:{self.score}"

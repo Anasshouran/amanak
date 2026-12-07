@@ -4,6 +4,7 @@ from django.urls import path
 
 from .views import OrganizationViewSet
 from . import views_awareness
+from . import views_employee
 
 urlpatterns = [
     # Collection: list + create
@@ -76,6 +77,14 @@ urlpatterns = [
         name="organization-audit",
     ),
     path("<uuid:org_id>/campaigns/", views_awareness.org_campaigns, name="organization-campaigns"),
+
+    # Employee self-service (Phase 1)
+    path("<uuid:org_id>/me/profile/", views_employee.me_profile, name="org-me-profile"),
+    path("<uuid:org_id>/me/training/", views_employee.me_training, name="org-me-training"),
+    path("<uuid:org_id>/me/training/<int:course_id>/start/", views_employee.me_training_start, name="org-me-training-start"),
+    path("<uuid:org_id>/me/training/<int:course_id>/complete/", views_employee.me_training_complete, name="org-me-training-complete"),
+    path("<uuid:org_id>/me/campaigns/", views_employee.me_campaigns, name="org-me-campaigns"),
+    path("<uuid:org_id>/me/report-phishing/", views_employee.me_report_phishing, name="org-me-report-phishing"),
 
     # Reports (B2B)
     path("<uuid:org_id>/reports/", __import__("apps.reports.views", fromlist=["ReportListCreateView"]).ReportListCreateView.as_view(), name="organization-reports"),

@@ -18,6 +18,10 @@ export function OrgAudit() {
   const [nonce, setNonce] = useState(0)
 
   const role = (organizations ?? []).find((org) => org.id === contextId)?.role
+  const isAdminView = role === "owner" || role === "admin" || role === "auditor"
+  if (contextId && role && !isAdminView) {
+    return <Navigate to="/org/employee-dashboard?denied=1" replace />
+  }
   const allowed = role === "owner" || role === "admin" || role === "auditor"
 
   const data = useAsync<OrgAuditResponse>(
